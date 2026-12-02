@@ -341,8 +341,8 @@
   <main id="mainContent">
     <!-- BAGIAN 2: OPENING -->
     <section class="hero" id="home">
-      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata">
-        <source id="openingVideoSource" src="vidio1.mp4" type="video/mp4">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="none">
+        <source id="openingVideoSource" src="video1.mp4" type="video/mp4">
       </video>
     </section>
 
@@ -925,17 +925,17 @@ dari Bapak Sarip dan Ibu Robiyah</p>
             </div>
           </div>
           <div class="admin-field">
-            <label>Video Opening (Bawaan: vidio1.mp4)</label>
+            <label>Video Opening (letakkan video1.mp4 di folder yang sama dengan index.html)</label>
             <div class="media-upload-row">
               <button type="button" class="media-upload-btn" data-media-target="openingVideo" data-accept="video/*">Unggah Video</button>
-              <span class="media-status-tag" id="statusOpeningVideo">vidio1.mp4</span>
+              <span class="media-status-tag" id="statusOpeningVideo">video1.mp4 · hosting</span>
             </div>
           </div>
           <div class="admin-field">
-            <label>Video Background Bagian (Bawaan: bg.mp4)</label>
+            <label>Video Background (letakkan bg.mp4 di folder yang sama dengan index.html)</label>
             <div class="media-upload-row">
               <button type="button" class="media-upload-btn" data-media-target="bgVideo" data-accept="video/*">Unggah Video</button>
-              <span class="media-status-tag" id="statusBgVideo">bg.mp4</span>
+              <span class="media-status-tag" id="statusBgVideo">bg.mp4 · hosting</span>
             </div>
           </div>
           <div class="admin-field">
@@ -1017,7 +1017,7 @@ dari Bapak Sarip dan Ibu Robiyah</p>
     // Seluruh aset bawaan asli dipertahankan 100%
     const FIXED_ASSETS = {
       cover: 'cover.jpg',
-      opening: 'vidio1.mp4',
+      opening: 'video1.mp4',
       sectionBackground: 'bg.mp4',
       music: 'music.mp3',
       bridePhoto: 'Wanita.png',
@@ -1255,6 +1255,8 @@ dari Bapak Sarip dan Ibu Robiyah</p>
         media: {
           ...DEFAULT_CONFIG.media,
           ...(remote.media || {}),
+          openingVideo: cleanVideoSource(remote.media?.openingVideo, ''),
+          bgVideo: cleanVideoSource(remote.media?.bgVideo, ''),
           storyPhotos: Array.isArray(remote.media?.storyPhotos)
             ? [...remote.media.storyPhotos, '', '', ''].slice(0, 3)
             : [...DEFAULT_CONFIG.media.storyPhotos],
@@ -1454,14 +1456,19 @@ dari Bapak Sarip dan Ibu Robiyah</p>
       if (!videoEl || document.hidden) return false;
       const cover = $('#cover');
       const coverOpen = cover && !cover.classList.contains('closed');
-      
       if (coverOpen) return false;
+
       if (videoEl.id === 'heroVideo') {
         const rect = videoEl.getBoundingClientRect();
-        return rect.bottom > -120 && rect.top < window.innerHeight + 120;
+        return rect.bottom > 0 && rect.top < window.innerHeight;
       }
+
       if (videoEl.id === 'sharedSectionBackground') {
-        return true;
+        // Background baru diputar setelah video opening tidak lagi terlihat.
+        const hero = $('#heroVideo');
+        if (!hero) return true;
+        const rect = hero.getBoundingClientRect();
+        return rect.bottom <= 0 || rect.top >= window.innerHeight;
       }
       return true;
     }
@@ -1471,8 +1478,8 @@ dari Bapak Sarip dan Ibu Robiyah</p>
         const vid = $(sel);
         if (!vid) return;
         if (shouldVideoPlayNow(vid)) {
-          if (vid.readyState === 0) vid.load();
-          vid.play().catch(() => {});
+          // play() akan memulai pemuatan saat benar-benar dibutuhkan.
+          if (vid.paused) vid.play().catch(() => {});
         } else if (!vid.paused) {
           vid.pause();
         }
@@ -1482,53 +1489,62 @@ dari Bapak Sarip dan Ibu Robiyah</p>
     function ensureLoopingVideo(videoEl) {
       if (!videoEl) return;
       videoEl.loop = true;
-      videoEl.setAttribute('loop', '');
       videoEl.muted = true;
       videoEl.defaultMuted = true;
       videoEl.playsInline = true;
+      videoEl.preload = 'none';
+      videoEl.setAttribute('loop', '');
+      videoEl.setAttribute('muted', '');
       videoEl.setAttribute('playsinline', '');
       videoEl.setAttribute('webkit-playsinline', '');
+
       if (!videoEl.dataset.loopGuardAttached) {
         videoEl.dataset.loopGuardAttached = 'true';
+
         videoEl.addEventListener('ended', () => {
-          videoEl.currentTime = 0;
+          try { videoEl.currentTime = 0; } catch (e) {}
           if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
         });
-        videoEl.addEventListener('pause', () => {
-          if (shouldVideoPlayNow(videoEl)) {
-            videoEl.play().catch(() => {});
-          }
-        });
-        videoEl.addEventListener('stalled', () => {
-          if (shouldVideoPlayNow(videoEl)) {
-            videoEl.load();
-            videoEl.play().catch(() => {});
-          }
-        });
+
+        // Jangan memanggil load() berulang saat stalled/waiting.
         videoEl.addEventListener('error', () => {
           const srcEl = videoEl.querySelector('source');
-          const fallback = srcEl && srcEl.dataset.fallbackSrc;
-          if (fallback && srcEl.getAttribute('src') !== fallback) {
-            srcEl.setAttribute('src', fallback);
-            videoEl.load();
-            if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
+          if (!srcEl) return;
+
+          // Kompatibilitas nama file lama "vidio1.mp4" dan nama umum "video1.mp4".
+          if (videoEl.id === 'heroVideo' &&
+              !srcEl.dataset.alternateTried) {
+            const currentSrc = srcEl.getAttribute('src') || '';
+            const alternate = /video1\.mp4(?:$|[?#])/i.test(currentSrc)
+              ? 'vidio1.mp4'
+              : (/vidio1\.mp4(?:$|[?#])/i.test(currentSrc) ? 'video1.mp4' : '');
+            if (alternate) {
+              srcEl.dataset.alternateTried = 'true';
+              srcEl.setAttribute('src', alternate);
+              videoEl.load();
+              if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
+              return;
+            }
           }
+          console.warn('Video tidak dapat dimuat:', srcEl.getAttribute('src'));
         });
-      }
-      if (shouldVideoPlayNow(videoEl)) {
-        videoEl.play().catch(() => {});
       }
     }
 
+    function cleanVideoSource(value, fallbackSrc) {
+      // Video Base64 di Firebase membuat database dan halaman publik sangat berat.
+      if (!value || /^data:video\//i.test(String(value))) return fallbackSrc;
+      return value;
+    }
+
     function applyMediaSource(videoEl, sourceEl, customSrc, fallbackSrc) {
-      const targetSrc = customSrc || fallbackSrc;
-      if (videoEl) ensureLoopingVideo(videoEl);
-      if (sourceEl && sourceEl.getAttribute('src') !== targetSrc) {
+      const targetSrc = cleanVideoSource(customSrc, fallbackSrc);
+      if (!videoEl || !sourceEl) return;
+
+      ensureLoopingVideo(videoEl);
+      if (sourceEl.getAttribute('src') !== targetSrc) {
         sourceEl.setAttribute('src', targetSrc);
-        if (videoEl) {
-          videoEl.load();
-          ensureLoopingVideo(videoEl);
-        }
+        videoEl.load();
       }
     }
 
@@ -2168,8 +2184,8 @@ dari Bapak Sarip dan Ibu Robiyah</p>
 
       if ($('#thumbCoverPhoto')) $('#thumbCoverPhoto').src = m.coverPhoto || FIXED_ASSETS.cover;
       if ($('#statusCoverPhoto')) $('#statusCoverPhoto').textContent = m.coverPhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.cover;
-      if ($('#statusOpeningVideo')) $('#statusOpeningVideo').textContent = m.openingVideo ? 'Video terunggah ✓' : FIXED_ASSETS.opening;
-      if ($('#statusBgVideo')) $('#statusBgVideo').textContent = m.bgVideo ? 'Video terunggah ✓' : FIXED_ASSETS.sectionBackground;
+      if ($('#statusOpeningVideo')) $('#statusOpeningVideo').textContent = m.openingVideo ? 'Video terunggah ✓' : 'video1.mp4 · hosting';
+      if ($('#statusBgVideo')) $('#statusBgVideo').textContent = m.bgVideo ? 'Video terunggah ✓' : 'bg.mp4 · hosting';
       if ($('#statusMusicAudio')) $('#statusMusicAudio').textContent = m.musicAudio ? 'Audio terunggah ✓' : FIXED_ASSETS.music;
 
       renderAdminGalleryUploadSlots();
@@ -2189,6 +2205,11 @@ dari Bapak Sarip dan Ibu Robiyah</p>
       const file = e.target.files && e.target.files[0];
       if (!file || !activeMediaTarget) return;
       try {
+        if (file.type.startsWith('video/')) {
+          const targetName = activeMediaTarget === 'openingVideo' ? 'video1.mp4' : 'bg.mp4';
+          showToast(`Video jangan disimpan ke Firebase. Unggah file bernama ${targetName} ke folder yang sama dengan index.html.`);
+          return;
+        }
         showToast('Mengoptimalkan media HD...');
         const { dataUrl } = await readFileAsDataUrl(file);
         if (activeMediaTarget.startsWith('gallery_')) {
@@ -2468,7 +2489,7 @@ dari Bapak Sarip dan Ibu Robiyah</p>
       bg.id = 'sharedSectionBackground';
       bg.className = 'shared-section-video-bg';
       bg.autoplay = true; bg.muted = true; bg.loop = true; bg.playsInline = true;
-      bg.preload = 'metadata';
+      bg.preload = 'none';
       bg.style.willChange = 'transform';
       bg.setAttribute('aria-hidden', 'true');
       const source = document.createElement('source');
