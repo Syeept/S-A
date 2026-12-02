@@ -1,0 +1,2541 @@
+<!DOCTYPE html>
+<!--
+  ================================================================
+  MASTER EDITABLE + REAL-TIME FIREBASE ADMIN PANEL (HD & ANTI-LEMOT)
+  UNDANGAN PERNIKAHAN SEPTI & ANANG (SEMUA ASET & DESAIN ASLI UTUH)
+  ================================================================
+-->
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17130f">
+  <title>Undangan Pernikahan Septi &amp; Anang</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alice&family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================================
+       PENGATURAN TAMPILAN (CSS) — DESAIN & ASET ASLI 100% UTUH
+       ============================================================ */
+    :root{
+      --cover-video-fit:cover;
+      --desktop-video-fit:contain;
+      --font-scale:1;
+      --mobile-font-scale:1;
+      --cover-video-position:center center;
+      --opening-video-fit:cover;
+      --opening-video-position:center center;
+      --section-bg-opacity:.90;
+      --desktop-section-bg-fit:cover;
+      --mobile-section-bg-fit:cover;
+      --closing-bg-image:url('./fotoclose.jpg');
+      --section-overlay-opacity:.62;
+      --black:#17130f;--brown:#493627;--gold:#c5a46d;--cream:#f5efe4;--white:#fffaf2;--muted:#b9aa96;
+      --mobile-canvas-max-width:440px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{font-size:calc(16px * var(--font-scale));scroll-behavior:smooth;scroll-padding-top:20px;width:100%!important;max-width:100%!important;min-height:100%!important;overflow-x:hidden!important;background:#100d0a!important}
+    body{background:#100d0a!important;color:var(--cream);font-family:Montserrat,sans-serif;font-size:calc(16px * var(--font-scale));line-height:1.7;width:100%!important;max-width:100%!important;min-height:100%!important;overflow-x:hidden!important}
+    body.no-scroll{overflow:hidden}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    img,video{display:block;max-width:100%}
+    img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+    .script-font{font-family:'Great Vibes',cursive}
+    .serif{font-family:'Cormorant Garamond',serif}
+    .gold{color:var(--gold)}
+    .eyebrow{color:var(--gold);font-size:.68rem;letter-spacing:.3em;text-transform:uppercase}
+    .eyebrow::before{content:none!important;display:none!important}
+    .section{padding:85px 20px;text-align:center}
+    .section-inner{width:min(100%,950px);margin:0 auto}
+    .section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,7vw,4rem);font-weight:500;line-height:1.1;margin:12px 0 20px}
+    .section-desc{max-width:650px;margin:0 auto;color:#d1c4b2;font-size:.88rem}
+    .ornament{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px auto;color:var(--gold)}
+    .ornament:before,.ornament:after{content:'';display:block;width:50px;height:1px;background:var(--gold);opacity:.65}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--gold);padding:13px 22px;background:var(--gold);color:#20180f;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;transition:transform .28s ease,box-shadow .28s ease,filter .28s ease,background .25s,color .25s}
+    .btn:hover{background:transparent;color:var(--gold);transform:translateY(-3px);box-shadow:0 9px 26px rgba(197,164,109,.18)}
+    .btn:active,.copy-btn:active,.music-toggle:active,.back-top:active,.gallery-item:active{transform:scale(.94)}
+    .btn::before{content:'✦';display:inline-block;margin-right:7px;animation:iconPulse 2s ease-in-out infinite}
+    .btn-outline{background:transparent;color:var(--gold)}
+    .btn-outline:hover{background:var(--gold);color:var(--black)}
+
+    /* COVER / SAMPUL — FOTO COVER.JPG + LOGO A&S ATAS + ANIMASI LOVE TERBANG */
+    #cover{position:fixed!important;inset:0!important;margin:0 auto!important;width:100%!important;max-width:var(--mobile-canvas-max-width)!important;height:100dvh!important;min-height:100svh!important;z-index:1000;display:grid;place-items:center;overflow:hidden!important;background:radial-gradient(circle at 50% 22%,#2b2016 0%,#17130f 65%,#100d0a 100%)!important;transition:opacity .8s,visibility .8s}
+    #cover::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(14,11,8,.42) 0%,rgba(14,11,8,.10) 45%,rgba(14,11,8,.56) 100%)}
+    #cover.closed{opacity:0;visibility:hidden;pointer-events:none}
+    #cover .cover-video,#cover #coverVideo,#cover .cover-photo,#cover #coverPhoto{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;background:#17130f!important;z-index:0!important}
+    #cover .cover-frame{position:relative;z-index:2!important;width:100%!important;height:100%!important;min-height:0!important;padding:max(24px,env(safe-area-inset-top) + 18px) 18px 6%!important;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+    .cover-top-brand{display:inline-flex;flex-direction:column;align-items:center;gap:4px;padding:8px 18px 9px;border:1px solid rgba(243,217,160,.45);border-radius:999px;background:rgba(20,16,12,.46);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 24px rgba(0,0,0,.35);animation:coverBadgeFloat 3.6s ease-in-out infinite}
+    .cover-brand-eyebrow{font-family:Montserrat,sans-serif;font-size:.48rem;letter-spacing:.26em;text-transform:uppercase;color:#e6d6bc;opacity:.92;line-height:1.1}
+    .cover-brand-mark{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;letter-spacing:.18em;color:#f6dfaa;line-height:1.05;display:inline-flex;align-items:center;gap:6px}
+    .cover-brand-heart{font-size:.82rem;color:#f4b8ae;animation:iconPulse 2.2s ease-in-out infinite}
+    .cover-hearts-layer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+    .cover-flying-heart{position:absolute;bottom:-24px;color:rgba(246,198,188,.88);text-shadow:0 2px 10px rgba(0,0,0,.45);will-change:transform,opacity;animation:coverHeartRise var(--dur,6.5s) ease-in infinite;animation-delay:var(--delay,0s)}
+    @keyframes coverBadgeFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+    @keyframes coverHeartRise{0%{opacity:0;transform:translate3d(0,0,0) scale(.65) rotate(-8deg)}15%{opacity:.88}55%{transform:translate3d(var(--drift-x,14px),-48vh,0) scale(1) rotate(10deg)}88%{opacity:.72}100%{opacity:0;transform:translate3d(calc(var(--drift-x,14px) * -0.6),-105vh,0) scale(.85) rotate(-10deg)}}
+    .cover-frame .guest-label,.cover-frame .open-btn{font-family:'Alice',serif;text-shadow:0 2px 12px #000}
+    #cover .guest-label,.cover-frame .guest-label{color:#e0d5c5;font-size:.70rem!important;line-height:1.35!important;margin:0 0 13px!important}
+    #cover #guestName,.cover-frame #guestName{display:block;margin-top:4px!important;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.12rem!important;line-height:1.2!important;overflow-wrap:anywhere!important}
+    #cover .guest-apology,.cover-frame .guest-apology{display:block;margin-top:5px!important;color:#d6c8b6;font-family:'Alice',serif;font-size:.54rem!important;line-height:1.35!important;letter-spacing:.01em;opacity:.92}
+    .open-btn{position:relative;overflow:hidden;border:1px solid rgba(255,230,180,.95);border-radius:999px;min-height:42px!important;padding:10px 18px!important;background:linear-gradient(135deg,#f6dfaa,#c5a46d 48%,#f3d9a0);color:#21170d;font-weight:600;font-size:.66rem!important;letter-spacing:.04em!important;line-height:1.2!important;box-shadow:0 0 0 5px rgba(197,164,109,.13),0 9px 28px rgba(0,0,0,.45);animation:openPulse 2s ease-in-out infinite;transform-origin:center}
+    .open-btn::before{content:'';position:absolute;top:-40%;left:-70%;width:45%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.72),transparent);transform:rotate(22deg);animation:openShine 3.2s ease-in-out infinite;pointer-events:none}
+    .open-btn:active{animation:openTap .35s ease-in-out,openPulse 2s ease-in-out infinite;transform:scale(.96)}
+
+    /* MAIN CONTAINER — FULL LAYAR HP TANPA SPACE HITAM */
+    main{display:none;animation:appear 1s ease}
+    main.visible{display:block}
+    #mainContent{position:relative!important;width:100%!important;max-width:var(--mobile-canvas-max-width)!important;margin-left:auto!important;margin-right:auto!important;min-height:100dvh!important;overflow:visible!important;background:radial-gradient(circle at top,rgba(197,164,109,.12),rgba(23,19,15,.98) 55%,#14100d 100%)!important}
+    #mainContent>.hero,#mainContent>.section,#mainContent>.closing,#mainContent>footer{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+    #mainContent>.hero{position:relative!important;z-index:2!important;width:100%!important;height:100dvh!important;min-height:100svh!important;overflow:hidden!important;background:#100d0a!important;padding:0;margin:0;line-height:0}
+    #mainContent>.hero .hero-video,#mainContent>.hero video{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center center!important;opacity:.85;background:#100d0a}
+    #mainContent .shared-section-video-bg{position:fixed!important;inset:0!important;margin:0 auto!important;width:100%!important;max-width:var(--mobile-canvas-max-width)!important;height:100dvh!important;min-height:100svh!important;object-fit:cover!important;object-position:center center!important;opacity:.52!important;background:#17130f!important;z-index:0!important;pointer-events:none!important;transform:translateZ(0);backface-visibility:hidden}
+    #mainContent>.section:not(.hero),#mainContent>.closing,#mainContent>footer{position:relative!important;z-index:1!important;background:transparent!important}
+    .quote-section,.story-section,.event-section,.gift-section,#couple,#gallery,#rsvp,#wishes,.closing{position:relative;isolation:isolate;overflow:hidden}
+    #mainContent>.section:not(.hero)::before,#mainContent>.closing::before,.quote-section::before,.story-section::before,.event-section::before,.gift-section::before,#couple::before,#gallery::before,#rsvp::before,#wishes::before,.closing::before{content:'';position:absolute;inset:0;background:rgba(15,12,10,.50)!important;z-index:0;pointer-events:none}
+    .quote-section .section-inner,.story-section .section-inner,.event-section .section-inner,.gift-section .section-inner,#couple .section-inner,#gallery .section-inner,#rsvp .section-inner,#wishes .section-inner,.closing .section-inner{position:relative;z-index:1;text-shadow:0 2px 5px rgba(0,0,0,.95)}
+
+    /* TYPOGRAPHY & SECTION DETAILS */
+    #mainContent .section{padding:62px 17px!important}
+    #mainContent .section-title{font-size:clamp(1.65rem,7.2vw,2.15rem)!important;line-height:1.12!important;letter-spacing:.005em!important;margin:9px auto 14px!important;max-width:100%!important;overflow-wrap:anywhere!important}
+    #mainContent .section-title::before{display:inline-block;font-size:.72em!important;margin-right:6px!important;vertical-align:.04em!important;animation:iconSway 2.8s ease-in-out infinite!important;transform-origin:center}
+    #gallery .section-title::before{content:'📸'}
+    #gift .section-title::before{content:'🎁'}
+    #wishes .section-title::before{content:'💌'}
+    #rsvp .section-title::before{content:'✉️'}
+    #events .section-title::before{content:'🗓️'}
+    #story .section-title::before{content:'💞'}
+    #couple .section-title::before{content:'🤍'}
+    #quote .section-title::before{content:'🤲'}
+    #mainContent .eyebrow{font-size:.57rem!important;letter-spacing:.19em!important;line-height:1.45!important}
+    #mainContent .section-desc{font-size:.76rem!important;line-height:1.7!important;max-width:100%!important}
+    #mainContent .ornament{gap:8px!important;margin:14px auto!important;font-size:.9rem!important}
+    #mainContent .ornament::before,#mainContent .ornament::after{width:34px!important}
+
+    /* QUOTE & AYAT */
+    #quote .arabic-verse{font-family:serif;font-size:clamp(1.15rem,5.2vw,1.55rem)!important;line-height:2!important;color:var(--cream);text-shadow:0 2px 10px #000;margin:18px auto;max-width:100%!important;text-align:center}
+    .quote{font-family:'Cormorant Garamond',serif;font-size:clamp(1.12rem,4.5vw,1.35rem);font-style:italic;line-height:1.65}
+    #quote p:not(.arabic-verse){font-size:.78rem!important;line-height:1.8!important}
+
+    /* COUPLE */
+    #couple .section-title{font-size:clamp(1.35rem,6.1vw,1.8rem)!important;line-height:1.22!important}
+    .couple-grid{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:28px}
+    .couple-card{width:100%;padding:20px 12px;text-align:center}
+    .portrait{width:min(72%,245px);aspect-ratio:3/4;object-fit:contain;object-position:center center;overflow:visible;margin:0 auto 18px;border:0;padding:0;background:transparent;box-shadow:none}
+    .couple-full-name{display:block;font-family:Montserrat,sans-serif;font-size:clamp(1.05rem,3.8vw,1.3rem);font-weight:700;color:var(--cream);line-height:1.45;margin:0 0 6px}
+    .couple-name{font-family:'Great Vibes',cursive;font-size:clamp(2.7rem,8vw,4rem);font-weight:400;color:var(--gold);line-height:1.2;margin:4px 0 10px}
+    .couple-info{color:#cfc1ae;font-size:.8rem;margin-top:8px;line-height:1.75;white-space:pre-line}
+    .couple-joiner{display:block;text-align:center;color:var(--gold);font-family:'Great Vibes',cursive;font-size:clamp(2.5rem,8vw,3.5rem);line-height:1;margin:0 auto;animation:iconSway 2.4s ease-in-out infinite}
+
+    /* STORY & GALLERY CAROUSEL */
+    #story .story-grid,#gallery #galleryGrid{display:flex!important;flex-wrap:nowrap!important;gap:14px!important;width:100%;max-width:100%;overflow-x:auto;overflow-y:hidden;padding:8px 2px 18px;margin:0 auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:thin;scrollbar-color:rgba(197,164,109,.75) rgba(197,164,109,.12)}
+    #story .story-grid{margin-top:28px}
+    #story .story-card{display:block!important;flex:0 0 82%!important;width:82%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:0;background:transparent;border:0;overflow:hidden}
+    #story .story-card img{display:block;width:100%;height:auto;aspect-ratio:4/5!important;object-fit:cover;border:1px solid rgba(197,164,109,.6);border-radius:2px;cursor:zoom-in;transition:transform .35s}
+    #story .story-card img:hover{transform:scale(1.025)}
+    .story-long-text{max-width:760px;margin:24px auto 0;color:#e0d5c5;font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,3vw,1.25rem);line-height:1.85;text-align:center}
+
+    .gallery-carousel-wrap{position:relative;margin-top:26px}
+    #gallery #galleryGrid .gallery-item{display:block!important;flex:0 0 84%!important;width:84%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;padding:0;border:1px solid rgba(197,164,109,.45);background:#211b15;overflow:hidden}
+    #gallery #galleryGrid .gallery-item img{width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .5s}
+    .gallery-item:hover img{transform:scale(1.06)}
+    .gallery-nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:36px;height:36px;border-radius:50%;border:1px solid rgba(197,164,109,.85);background:rgba(23,19,15,.88);color:var(--gold);font-size:1.35rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.45);backdrop-filter:blur(4px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease,background .2s ease,color .2s ease}
+    .gallery-carousel-wrap.nav-active .gallery-nav-btn,.gallery-carousel-wrap:hover .gallery-nav-btn{opacity:1;visibility:visible;pointer-events:auto}
+    .gallery-nav-btn:hover{background:var(--gold);color:var(--black)}
+    .gallery-nav-btn.prev{left:6px}
+    .gallery-nav-btn.next{right:6px}
+    #story .story-grid::-webkit-scrollbar,#gallery #galleryGrid::-webkit-scrollbar{height:5px}
+    #story .story-grid::-webkit-scrollbar-track,#gallery #galleryGrid::-webkit-scrollbar-track{background:rgba(197,164,109,.12)}
+    #story .story-grid::-webkit-scrollbar-thumb,#gallery #galleryGrid::-webkit-scrollbar-thumb{background:rgba(197,164,109,.75);border-radius:9px}
+
+    /* LIGHTBOX */
+    .lightbox{position:fixed;z-index:2000;inset:0;display:none;place-items:center;background:rgba(0,0,0,.94);padding:20px}
+    .lightbox.active{display:grid}
+    .lightbox img{max-width:min(95vw,900px);max-height:82vh;object-fit:contain}
+    .lightbox-close{position:absolute;top:18px;right:22px;color:white;background:transparent;border:0;font-size:2rem}
+    .lightbox-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(197,164,109,.75);background:rgba(23,19,15,.85);color:var(--gold);font-size:1.6rem;line-height:1;display:grid;place-items:center}
+    .lightbox-nav:hover{background:var(--gold);color:var(--black)}
+    .lightbox-nav.prev{left:14px}
+    .lightbox-nav.next{right:14px}
+
+    /* EVENTS & COUNTDOWN */
+    .event-grid{display:flex;flex-direction:column;gap:16px;margin-top:28px}
+    .event-card{padding:24px 16px;border:1px solid rgba(197,164,109,.55);background:rgba(255,255,255,.02);transition:transform .28s ease,box-shadow .28s ease}
+    .event-card:hover,.bank-card:hover{transform:translateY(-3px);box-shadow:0 9px 26px rgba(197,164,109,.18)}
+    .event-card h3{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.85rem;margin-bottom:12px}
+    .event-card h3::before{content:'✧ ';display:inline-block;animation:iconFloat 2.4s ease-in-out infinite}
+    .event-date{font-family:'Cormorant Garamond',serif;font-size:1.25rem;margin:10px 0}
+    .event-card .event-date::before{content:'🕒 ';display:inline-block;animation:iconPulse 2s ease-in-out infinite}
+    .event-card p{color:#d1c4b2;font-size:.8rem;margin:5px 0}
+    #akadVenue::before,#resepsiVenue::before,#ngunduhVenue::before{content:'📍 ';display:inline-block;animation:iconFloat 2.2s ease-in-out infinite}
+    #akadAddress::before,#resepsiAddress::before,#ngunduhAddress::before{content:'🗺️ ';display:inline-block;animation:iconFloat 2.4s ease-in-out infinite}
+    #akadMap::before,#resepsiMap::before,#ngunduhMap::before{content:'📍 ';display:inline-block;animation:iconPulse 1.8s ease-in-out infinite}
+    .countdown{display:flex;justify-content:center;gap:7px;margin:22px 0}
+    .countdown-box{flex:1 1 0;min-width:52px;padding:10px 5px;border:1px solid rgba(197,164,109,.55)}
+    .countdown-number{display:block;color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.45rem;line-height:1.2}
+    .countdown-label{font-size:.52rem;letter-spacing:.06em;text-transform:uppercase}
+    .event-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-top:18px}
+    .event-actions .btn{width:100%}
+
+    /* FORMS, RSVP, GIFT & WISHES */
+    .rsvp-form{max-width:620px;margin:28px auto 0;text-align:left}
+    .form-group{margin-bottom:16px}
+    .form-group label{display:block;color:var(--gold);font-size:.7rem;margin-bottom:6px}
+    .form-control{width:100%;padding:12px 13px;background:#211b15;color:var(--cream);border:1px solid rgba(197,164,109,.5);border-radius:0;outline:none;font-size:.85rem}
+    .form-control:focus{border-color:var(--gold)}
+    textarea.form-control{min-height:110px;resize:vertical}
+    .rsvp-form .btn{width:100%}
+    .form-status{min-height:22px;margin-top:10px;color:var(--gold);font-size:.78rem}
+    #rsvpForm button[type=submit]::before{content:'💌 ';display:inline-block;animation:iconFloat 1.9s ease-in-out infinite}
+    #wishForm button[type=submit]::before{content:'💐 ';display:inline-block;animation:iconFloat 2s ease-in-out infinite}
+
+    #gift .bank-grid,#bankGrid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;gap:13px!important;margin-top:25px!important}
+    #bankGrid .bank-card{width:100%!important;min-width:0!important;border:1px solid rgba(197,164,109,.5);padding:19px 16px!important;background:rgba(255,255,255,.02);text-align:center!important;transition:transform .28s ease,box-shadow .28s ease}
+    #bankGrid .bank-card h3{font-family:'Cormorant Garamond',serif;color:var(--gold);font-size:1.35rem!important;line-height:1.25!important}
+    #bankGrid .bank-card p{font-size:.78rem!important;line-height:1.55!important;overflow-wrap:anywhere!important;margin:6px 0}
+    .copy-btn{margin-top:10px;padding:9px 14px;border:1px solid var(--gold);background:transparent;color:var(--gold);font-size:.66rem;letter-spacing:.08em;transition:.25s}
+    .copy-btn:hover{background:var(--gold);color:var(--black)}
+    #copyAddress::before{content:'🎁 ';display:inline-block;animation:iconFloat 2.2s ease-in-out infinite}
+    #gift .gift-address h3::before{content:'🎁 ';display:inline-block;animation:iconPulse 2s ease-in-out infinite}
+    .gift-address{max-width:620px;margin:24px auto 0;padding:20px 15px;border:1px solid rgba(197,164,109,.45)}
+    .gift-address h3{font-size:1.45rem!important}
+    .gift-address p{font-size:.78rem!important;line-height:1.65!important}
+
+    .wishes-list{display:grid;gap:11px;margin-top:26px;text-align:left}
+    .wish-item{position:relative;border-left:2px solid var(--gold);background:#211b15;padding:14px 16px;animation:floatIn 1s ease both}
+    .floating-wish{animation:floatIn 1s ease both,iconFloat 5s ease-in-out 1s infinite}
+    .wish-header-row{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding-right:54px}
+    .wish-item strong{color:var(--gold);font-family:'Cormorant Garamond',serif;font-size:1.25rem}
+    .wish-time{font-size:.65rem;color:#b9aa96;letter-spacing:.04em;white-space:nowrap}
+    .wish-item p{font-size:.78rem;color:#d1c4b2;overflow-wrap:anywhere;margin-top:4px}
+    .wish-reply{display:block;margin-top:8px;padding-top:7px;border-top:1px solid rgba(197,164,109,.18);color:var(--gold);font-size:.72rem!important;font-style:italic}
+    .wish-item[hidden]{display:none!important}
+    .wish-delete-btn{position:absolute;top:11px;right:11px;background:rgba(185,48,48,.88);color:#fff;border:1px solid rgba(255,160,160,.45);border-radius:4px;padding:3px 8px;font-size:.64rem;letter-spacing:.04em}
+    .wish-delete-btn:hover{background:#d63636}
+    #showAllWishes{margin-top:18px}
+
+    /* BARCODE PHOTO BOOTH (SEBELUM PENUTUP) */
+    #barcodeSection{padding:52px 17px!important}
+    .barcode-photo-frame{width:fit-content;max-width:min(76vw,270px);margin:16px auto 0;padding:0;border:0;background:transparent;box-shadow:none}
+    .barcode-photo-frame img{display:block;width:100%;max-width:100%;height:auto;max-height:55svh;object-fit:contain;background:transparent;cursor:zoom-in;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+    .barcode-actions{display:flex;flex-direction:column;align-items:center;gap:10px;margin:16px auto 0;max-width:min(82vw,290px)}
+    .barcode-download-btn{width:100%;padding:10px 16px;font-size:.66rem}
+    .barcode-link-btn{display:inline-flex;align-items:center;justify-content:center;width:100%;padding:10px 14px;border:1px solid rgba(197,164,109,.65);background:rgba(23,19,15,.72);color:var(--gold);font-size:.7rem;letter-spacing:.04em;line-height:1.35;word-break:break-all;transition:.25s}
+    .barcode-link-btn:hover{background:var(--gold);color:var(--black)}
+    .barcode-qr-note{margin-top:10px;padding:9px 11px;border:1px dashed rgba(197,164,109,.55);border-radius:8px;background:rgba(23,19,15,.72);color:#e6d9c3;font-size:.69rem;line-height:1.5;text-align:center}
+
+    /* CLOSING & FOOTER */
+    #closing{min-height:auto!important;position:relative;display:grid;place-items:center;padding:46px 17px 26px!important;text-align:center;background:transparent!important}
+    .closing::after{content:'';position:absolute;inset:0;background:var(--closing-bg-image) center center/cover no-repeat;z-index:-1;pointer-events:none}
+    .closing-photo-frame{width:fit-content!important;max-width:min(74vw,255px)!important;margin:20px auto;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important;animation:none!important}
+    .closing-photo-frame img{display:block;width:100%!important;height:auto!important;max-height:58svh!important;aspect-ratio:auto!important;object-fit:contain!important;object-position:center center!important;border:0!important;filter:drop-shadow(0 12px 28px rgba(0,0,0,.65))}
+    #closing h2,#closingNames{color:var(--gold);font-family:'Great Vibes',cursive;font-size:clamp(2.45rem,10vw,3.15rem)!important;font-weight:400;line-height:1.08!important;margin:14px auto!important;overflow-wrap:anywhere!important}
+    #closing p{max-width:600px;margin:0 auto;color:#e0d5c5;font-size:.76rem!important;line-height:1.75!important}
+
+    #mainContent>footer{padding:9px 10px 12px!important;margin:0!important;min-height:0!important;text-align:center;line-height:1.35!important;font-size:.58rem!important;letter-spacing:.07em!important;background:rgba(10,9,8,.76)!important;border-top:1px solid rgba(197,164,109,.18)!important;color:rgba(255,248,235,.98)!important;text-shadow:0 1px 5px rgba(0,0,0,.98)!important}
+    #mainContent>footer span{color:#fff2d9!important}
+    .admin-trigger-wrap{margin-top:6px;display:flex;justify-content:center;align-items:center;gap:8px}
+    .admin-trigger-btn{background:rgba(197,164,109,.14);border:1px solid rgba(197,164,109,.45);color:var(--gold);padding:3px 10px;border-radius:999px;font-size:.56rem;letter-spacing:.08em;text-transform:uppercase;transition:.25s}
+    .admin-trigger-btn:hover{background:var(--gold);color:var(--black)}
+
+    /* FLOATING WIDGETS & BUBBLE — MUSIK & PANAH KE ATAS DI KIRI ATAS */
+    .music-toggle,.back-top{position:fixed;z-index:900;width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:50%;background:rgba(23,19,15,.9);color:var(--gold);box-shadow:0 5px 20px rgba(0,0,0,.35)}
+    .music-toggle{left:max(14px,calc(50% - var(--mobile-canvas-max-width)/2 + 14px));top:max(14px,calc(env(safe-area-inset-top) + 12px));right:auto;bottom:auto;animation:iconFloat 3s ease-in-out infinite}
+    .music-toggle.playing{animation:spin 5s linear infinite}
+    .back-top{left:max(14px,calc(50% - var(--mobile-canvas-max-width)/2 + 14px));top:calc(max(14px,calc(env(safe-area-inset-top) + 12px)) + 48px);right:auto;bottom:auto;opacity:0;visibility:hidden;transition:.25s}
+    .back-top.show{opacity:1;visibility:visible}
+    .moving-icon{display:inline-block;min-width:1.2em;animation:iconFloat 2.1s ease-in-out infinite;transform-origin:center}
+
+    #siteToast{position:fixed;left:50%;top:50%;transform:translate(-50%,calc(-50% + 12px));z-index:3500;display:flex;align-items:center;gap:12px;max-width:calc(100vw - 36px);width:max-content;padding:9px 11px 9px 14px;border:1px solid rgba(197,164,109,.8);border-radius:10px;background:rgba(23,19,15,.95);color:var(--cream);font-family:'Cormorant Garamond',serif;font-size:.92rem;line-height:1.35;text-align:center;box-shadow:0 8px 30px rgba(0,0,0,.35);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s;pointer-events:auto}
+    #siteToast.show{opacity:1;visibility:visible;transform:translate(-50%,-50%)}
+    #closeToast{flex:0 0 auto;border:0;background:transparent;color:var(--gold);font-size:1rem;line-height:1;padding:2px 3px}
+
+    #fireworksLayer{position:fixed;inset:0;z-index:2500;pointer-events:none;overflow:hidden}
+    .firework{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px 2px var(--gold);animation:fireworkBurst 2.8s ease-out forwards}
+    .firework::before,.firework::after{content:'';position:absolute;inset:-34px;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 12deg,rgba(245,220,160,.95) 13deg 14deg,transparent 15deg 30deg);mask:radial-gradient(circle,transparent 0 25%,#000 28% 35%,transparent 39%);animation:fireworkRing 2.8s ease-out forwards}
+    .firework::after{transform:rotate(14deg) scale(.7);opacity:.75}
+
+    /* NOTIF BUBBLE UCAPAN & DOA DI KIRI BAWAH + TOMBOL X DI KANAN ATAS BUBBLE */
+    #wishSentBubble{position:fixed;z-index:2600;left:max(12px,calc(50% - var(--mobile-canvas-max-width)/2 + 12px));bottom:max(14px,calc(env(safe-area-inset-bottom) + 12px));top:auto;width:min(268px,calc(100vw - 148px));max-width:268px;padding:8px 10px;display:grid;grid-template-columns:24px minmax(0,1fr) 22px;align-items:start;gap:7px;border:1px solid rgba(197,164,109,.75);border-radius:12px;background:rgba(20,17,14,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#eee4d5;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;visibility:hidden;transform:translateY(12px) scale(.97);transition:opacity .35s ease,transform .35s ease,visibility .35s;pointer-events:none;box-sizing:border-box}
+    #wishSentBubble.is-visible{opacity:1;visibility:visible;transform:translateY(0) scale(1);pointer-events:auto}
+    #wishSentBubble.is-swapping .wish-bubble-body{opacity:.15;transform:translateY(3px)}
+    #wishSentBubble .wish-bubble-icon{grid-column:1;grid-row:1;width:24px;height:24px;margin-top:1px;border-radius:50%;display:grid;place-items:center;color:#20170d;background:linear-gradient(135deg,#e7c985,#c5a46d);font-size:12px;line-height:1;animation:iconPulse 2.2s ease-in-out infinite}
+    #wishSentBubble .wish-bubble-body{grid-column:2;grid-row:1;min-width:0;transition:opacity .25s ease,transform .25s ease}
+    #wishSentBubble .wish-bubble-close{grid-column:3;grid-row:1;border:1px solid rgba(197,164,109,.5);padding:0;width:22px;height:22px;border-radius:50%;color:#f3d9a0;background:rgba(197,164,109,.2);font-size:14px;line-height:20px;text-align:center;align-self:start;justify-self:end}
+    #wishSentBubble .wish-bubble-close:hover{background:var(--gold);color:var(--black)}
+    #wishSentBubble .wish-bubble-title{margin:0 0 1px;color:#e6c16c;font-size:8.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.15}
+    #wishSentBubble .wish-bubble-name{display:block;margin-bottom:1px;color:#fff3dc;font-size:10.5px;font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #wishSentBubble .wish-bubble-message{margin:0;color:#d7cfc4;font-size:9.5px;line-height:1.32;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+    #wishLoveLayer{position:fixed;inset:0;z-index:2550;overflow:hidden;pointer-events:none}
+    .wish-flying-love{position:fixed;left:0;top:0;color:#d9a9a1;font-size:15px;line-height:1;text-shadow:0 2px 8px rgba(0,0,0,.35);will-change:transform,opacity;animation:wishLoveFly 1.65s ease-out forwards}
+
+    /* REVEAL & ANIMATIONS */
+    .reveal{opacity:0;transform:translateY(46px) scale(.975);filter:blur(3px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.75,.25,1),filter .75s ease}
+    .reveal.revealed{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+    @keyframes appear{from{opacity:0}to{opacity:1}}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    @keyframes iconPulse{0%,100%{transform:scale(1) rotate(0);opacity:.75}50%{transform:scale(1.18) rotate(12deg);opacity:1}}
+    @keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    @keyframes iconSway{0%,100%{transform:translateY(0) rotate(-7deg) scale(1)}50%{transform:translateY(-5px) rotate(7deg) scale(1.08)}}
+    @keyframes floatIn{0%{opacity:0;transform:translateY(22px) scale(.98)}100%{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes frameGlow{0%,100%{box-shadow:0 0 0 5px rgba(197,164,109,.08),0 15px 40px rgba(0,0,0,.45)}50%{box-shadow:0 0 0 8px rgba(197,164,109,.15),0 15px 45px rgba(197,164,109,.18)}}
+    @keyframes openPulse{0%,100%{box-shadow:0 0 0 5px rgba(197,164,109,.13),0 9px 28px rgba(0,0,0,.45);filter:brightness(1)}50%{box-shadow:0 0 0 9px rgba(197,164,109,.24),0 12px 34px rgba(0,0,0,.5);filter:brightness(1.08)}}
+    @keyframes openShine{0%,55%{left:-70%}85%,100%{left:135%}}
+    @keyframes openTap{0%,100%{transform:translateX(0) scale(.98)}25%{transform:translateX(-2px) scale(.98)}50%{transform:translateX(2px) scale(.98)}75%{transform:translateX(-1px) scale(.98)}}
+    @keyframes fireworkBurst{0%{opacity:0;transform:scale(.15)}15%{opacity:1}70%{opacity:.8}100%{opacity:0;transform:scale(1.15)}}
+    @keyframes fireworkRing{0%{transform:scale(.08) rotate(0);opacity:0}20%{opacity:1}100%{transform:scale(2.4) rotate(55deg);opacity:0}}
+    @keyframes wishLoveFly{0%{opacity:0;transform:translate3d(0,8px,0) scale(.55) rotate(-12deg)}14%{opacity:1}100%{opacity:0;transform:translate3d(var(--love-x),-105px,0) scale(1.12) rotate(var(--love-r))}}
+
+    /* ============================================================
+       ADMIN MODAL & EDITOR PANEL CSS
+       ============================================================ */
+    .admin-modal{position:fixed;inset:0;z-index:3200;background:rgba(10,8,6,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:14px}
+    .admin-modal.active{display:flex}
+    .admin-box{width:min(100%,450px);max-height:90svh;overflow-y:auto;background:#1b1612;border:1px solid var(--gold);border-radius:8px;padding:18px 16px;color:var(--cream);box-shadow:0 15px 45px rgba(0,0,0,.75);text-align:left}
+    .admin-header{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;margin-bottom:14px;border-bottom:1px solid rgba(197,164,109,.35)}
+    .admin-header h3{font-family:'Cormorant Garamond',serif;font-size:1.45rem;color:var(--gold);margin:0}
+    .admin-close{background:transparent;border:1px solid rgba(197,164,109,.5);color:var(--gold);width:30px;height:30px;border-radius:50%;font-size:1.1rem;line-height:1}
+    .admin-section-card{background:#241e18;border:1px solid rgba(197,164,109,.28);padding:12px;margin-bottom:13px;border-radius:4px}
+    .admin-section-card h4{color:var(--gold);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;border-bottom:1px dashed rgba(197,164,109,.25);padding-bottom:5px}
+    .admin-field{margin-bottom:9px}
+    .admin-field label{display:block;font-size:.68rem;color:#d6c6b0;margin-bottom:3px}
+    .admin-input{width:100%;padding:8px 10px;background:#14100d;border:1px solid rgba(197,164,109,.45);color:var(--cream);font-size:.8rem;border-radius:3px}
+    .admin-input:focus{border-color:var(--gold);outline:none}
+    .admin-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .admin-actions-bar{display:flex;gap:8px;margin-top:14px;position:sticky;bottom:0;background:#1b1612;padding-top:10px;border-top:1px solid rgba(197,164,109,.3)}
+    .admin-actions-bar .btn{flex:1;padding:11px 10px;font-size:.68rem}
+    .admin-badge{display:inline-block;background:var(--gold);color:#17130f;font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:99px;vertical-align:middle;margin-left:5px}
+    .generated-link-box{background:#120f0c;border:1px dashed var(--gold);padding:8px;font-size:.7rem;word-break:break-all;color:#f5deb3;margin-top:6px;border-radius:3px}
+    .media-upload-row{display:flex;align-items:center;gap:8px;margin-top:4px}
+    .media-upload-btn{background:rgba(197,164,109,.16);border:1px solid rgba(197,164,109,.55);color:var(--gold);padding:5px 9px;border-radius:3px;font-size:.66rem;white-space:nowrap}
+    .media-upload-btn:hover{background:var(--gold);color:var(--black)}
+    .media-thumb-preview{width:42px;height:42px;object-fit:cover;border:1px solid rgba(197,164,109,.5);border-radius:3px;flex:0 0 auto;background:#120f0c}
+    .media-status-tag{font-size:.64rem;color:#d6c6b0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .gallery-upload-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+    .gallery-slot-box{background:#15110e;border:1px solid rgba(197,164,109,.25);padding:5px;border-radius:3px;text-align:center}
+    .gallery-slot-box img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:2px;margin-bottom:4px}
+    .gallery-slot-box button{width:100%;padding:3px 4px;font-size:.58rem;background:rgba(197,164,109,.16);border:1px solid rgba(197,164,109,.45);color:var(--gold);border-radius:2px}
+    .gallery-slot-box button:hover{background:var(--gold);color:var(--black)}
+  </style>
+</head>
+<body class="no-scroll">
+  <!-- BAGIAN 1: COVER / SAMPUL -->
+  <section id="cover" aria-label="Sampul undangan">
+    <img class="cover-photo" id="coverPhoto" src="cover.jpg" alt="Sampul Undangan A&S" decoding="async">
+    <div class="cover-hearts-layer" id="coverHeartsLayer" aria-hidden="true"></div>
+    <div class="cover-frame">
+      <div class="cover-top-brand" id="coverTopBrand">
+        <span class="cover-brand-eyebrow">Wedding Invitation</span>
+        <span class="cover-brand-mark">A<span class="cover-brand-heart">♥</span>S</span>
+      </div>
+      <div class="cover-bottom">
+        <p class="guest-label">Kepada Yth.<span id="guestName">Tamu Undangan</span><span class="guest-apology" id="guestApologyNote">Mohon maaf apabila ada kesalahan penulisan nama / gelar</span></p>
+        <button type="button" class="btn open-btn" id="openInvitation" onclick="openInvitationNow()">✦ Buka Undangan ✦</button>
+      </div>
+    </div>
+  </section>
+
+  <main id="mainContent">
+    <!-- BAGIAN 2: OPENING -->
+    <section class="hero" id="home">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="metadata">
+        <source id="openingVideoSource" src="vidio1.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <!-- BAGIAN 3: AYAT & QUOTE -->
+    <section class="section quote-section" id="quote">
+      <div class="section-inner reveal">
+        <p class="eyebrow" id="quoteEyebrow">Our Promise</p>
+        <div class="ornament">❦</div>
+        <p class="arabic-verse" id="quoteArabic" lang="ar" dir="rtl">وَمِنْ اٰيٰتِهٖٓ اَنْ خَلَقَ لَكُمْ مِّنْ اَنْفُسِكُمْ اَزْوَاجًا لِّتَسْكُنُوْٓا اِلَيْهَا وَجَعَلَ بَيْنَكُمْ مَّوَدَّةً وَّرَحْمَةً ۗ اِنَّ فِيْ ذٰلِكَ لَاٰيٰتٍ لِّقَوْمٍ يَّتَفَكَّرُوْنَ</p>
+        <p class="quote" id="quoteTranslation" style="margin-top:24px">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
+        <p class="gold" id="quoteSource" style="margin-top:22px;font-size:.8rem">QS. Ar-Rum: 21</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 4: PROFIL PENGANTIN -->
+    <section class="section" id="couple">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="coupleEyebrow">The Bride &amp; Groom</p>
+          <h2 class="section-title" id="coupleGreeting">Assalamu’alaikum<br>Warahmatullahi Wabarakatuh</h2>
+          <p class="section-desc" id="coupleIntro">Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putri kami.</p>
+        </div>
+        <div class="couple-grid">
+          <article class="couple-card reveal">
+            <img class="portrait" id="groomPhoto" src="Pria.png" alt="Foto mempelai pria" loading="lazy" decoding="async">
+            <strong class="couple-full-name" id="groomFullName">Setianang Puji Utomo</strong>
+            <h3 class="couple-name" id="groomName">Anang</h3>
+            <p class="couple-info" id="groomParents">Putra ke-1
+dari Bapak Sumardi dan Ibu Mumaetun</p>
+          </article>
+          <div class="couple-joiner" aria-label="dan">&amp;</div>
+          <article class="couple-card reveal">
+            <img class="portrait" id="bridePhoto" src="Wanita.png" alt="Foto mempelai wanita" loading="lazy" decoding="async">
+            <strong class="couple-full-name" id="brideFullName">Tri Septiyani</strong>
+            <h3 class="couple-name" id="brideName">Septi</h3>
+            <p class="couple-info" id="brideParents">Putri ke-3
+dari Bapak Sarip dan Ibu Robiyah</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 5: LOVE STORY -->
+    <section class="section story-section" id="story">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="storyEyebrow">Our Journey</p>
+          <h2 class="section-title" id="storyTitle">The Love Story</h2>
+          <p class="section-desc" id="storySubtitle">Setiap kisah memiliki awal yang indah. Inilah perjalanan yang membawa kami sampai pada hari istimewa ini.</p>
+        </div>
+        <div class="story-grid" id="storyGrid">
+          <article class="story-card reveal"><img class="story-lightbox-trigger" id="storyImg0" src="cerita1.jpg" alt="Momen kebersamaan pertama" loading="lazy" decoding="async"></article>
+          <article class="story-card reveal"><img class="story-lightbox-trigger" id="storyImg1" src="cerita2.jpg" alt="Momen kebersamaan kedua" loading="lazy" decoding="async"></article>
+          <article class="story-card reveal"><img class="story-lightbox-trigger" id="storyImg2" src="cerita3.jpg" alt="Momen kebersamaan ketiga" loading="lazy" decoding="async"></article>
+        </div>
+        <p class="story-long-text reveal" id="storyLongText">Tidak ada pertemuan yang benar-benar kebetulan. Kami percaya, setiap langkah dan cerita telah membawa kami menuju hari ini. Dari dua perjalanan yang berbeda, Allah mempertemukan kami untuk saling mengenal, belajar, tumbuh, dan akhirnya memilih berjalan bersama. Semoga awal ini menjadi perjalanan penuh cinta, kesabaran, keberkahan, dan doa hingga selamanya.</p>
+      </div>
+    </section>
+
+    <!-- BAGIAN 6: GALERI -->
+    <section class="section" id="gallery">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="galleryEyebrow">Captured Moments</p>
+          <h2 class="section-title" id="galleryTitle">Our Gallery</h2>
+          <p class="section-desc" id="gallerySubtitle">Beberapa momen yang ingin kami kenang dan bagikan bersama Anda. Klik foto untuk memperbesar.</p>
+        </div>
+        <div class="gallery-carousel-wrap" id="galleryCarouselWrap">
+          <button class="gallery-nav-btn prev" id="galleryPrevBtn" type="button" aria-label="Foto sebelumnya">‹</button>
+          <div class="gallery-grid preview-mode" id="galleryGrid"></div>
+          <button class="gallery-nav-btn next" id="galleryNextBtn" type="button" aria-label="Foto berikutnya">›</button>
+        </div>
+      </div>
+    </section>
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
+      <button class="lightbox-close" id="closeLightbox" type="button" aria-label="Tutup foto">×</button>
+      <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Foto sebelumnya">‹</button>
+      <img id="lightboxImage" src="" alt="Foto galeri ukuran besar">
+      <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Foto berikutnya">›</button>
+    </div>
+
+    <!-- BAGIAN 7: TANGGAL AKAD & RESEPSI -->
+    <section class="section event-section" id="events">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="eventsEyebrow">Save the Date</p>
+          <h2 class="section-title" id="eventsTitle">Akad &amp; Resepsi</h2>
+          <p class="section-desc" id="eventsSubtitle">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir untuk memberikan doa restu.</p>
+          <div class="countdown" id="countdown"></div>
+        </div>
+        <div class="event-grid">
+          <article class="event-card reveal">
+            <p class="eyebrow">Sacred Blessing</p>
+            <h3>Akad Nikah</h3>
+            <div class="ornament">✦</div>
+            <p class="event-date" id="akadDateText">Sabtu, 30 Januari 2027</p>
+            <p id="akadTimeText">08.00 WIB – selesai</p>
+            <p id="akadVenue">Kediaman Mempelai Wanita</p>
+            <p id="akadAddress">Alamat lengkap lokasi akad</p>
+            <div class="event-actions">
+              <a class="btn btn-outline" id="akadMap" href="#" target="_blank" rel="noopener">Lihat Lokasi</a>
+            </div>
+          </article>
+          <article class="event-card reveal">
+            <p class="eyebrow">The Celebration</p>
+            <h3>Resepsi</h3>
+            <div class="ornament">✦</div>
+            <p class="event-date" id="resepsiDateText">Sabtu, 30 Januari 2027</p>
+            <p id="resepsiTimeText">11.00 WIB – 14.00 WIB</p>
+            <p id="resepsiVenue">Kediaman Mempelai Wanita</p>
+            <p id="resepsiAddress">Alamat lengkap lokasi resepsi</p>
+            <div class="event-actions">
+              <a class="btn btn-outline" id="resepsiMap" href="#" target="_blank" rel="noopener">Lihat Lokasi</a>
+            </div>
+          </article>
+          <article class="event-card reveal" id="ngunduhCard">
+            <p class="eyebrow">The Homecoming</p>
+            <h3 id="ngunduhTitle">Ngunduh Mantu</h3>
+            <div class="ornament">✦</div>
+            <p class="event-date" id="ngunduhDateText">Minggu, 31 Januari 2027</p>
+            <p id="ngunduhTimeText">10.00 WIB – selesai</p>
+            <p id="ngunduhVenue">Kediaman Mempelai Pria</p>
+            <p id="ngunduhAddress">Alamat lengkap lokasi ngunduh mantu</p>
+            <div class="event-actions">
+              <a class="btn btn-outline" id="ngunduhMap" href="#" target="_blank" rel="noopener">Lihat Lokasi</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 8: RSVP -->
+    <section class="section" id="rsvp">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="rsvpEyebrow">Kindly Reply</p>
+          <h2 class="section-title" id="rsvpTitle">RSVP</h2>
+          <p class="section-desc" id="rsvpSubtitle">Mohon konfirmasi kehadiran Anda melalui formulir berikut.</p>
+        </div>
+        <form class="rsvp-form reveal" id="rsvpForm">
+          <div class="form-group">
+            <label for="rsvpName">Nama</label>
+            <input class="form-control" id="rsvpName" name="name" required placeholder="Masukkan nama Anda">
+          </div>
+          <div class="form-group">
+            <label for="rsvpAttendance">Konfirmasi Kehadiran</label>
+            <select class="form-control" id="rsvpAttendance" name="attendance" required>
+              <option value="">Pilih jawaban</option>
+              <option value="Hadir">InsyaAllah hadir</option>
+              <option value="Tidak hadir">Mohon maaf, belum bisa hadir</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="rsvpGuests">Jumlah Tamu</label>
+            <select class="form-control" id="rsvpGuests" name="guests">
+              <option value="1">1 orang</option>
+              <option value="2">2 orang</option>
+              <option value="3">3 orang</option>
+              <option value="4">4 orang</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Kirim Konfirmasi</button>
+          <p class="form-status" id="rsvpStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- BAGIAN 9: HADIAH (REKENING & ALAMAT) -->
+    <section class="section gift-section" id="gift">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="giftEyebrow">A Token of Love</p>
+          <h2 class="section-title" id="giftTitle">Wedding Gift</h2>
+          <p class="section-desc" id="giftSubtitle">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, apabila Anda ingin berbagi tanda kasih, dapat melalui informasi berikut.</p>
+        </div>
+        <div class="bank-grid" id="bankGrid"></div>
+        <div class="gift-address reveal">
+          <p class="eyebrow">Kirim Hadiah</p>
+          <h3 class="serif gold" style="font-size:1.8rem;margin:10px 0">Alamat Penerima</h3>
+          <p id="giftRecipient">Septiyani</p>
+          <p id="giftAddressText">Tampingan RT2 Rw 4, Tampingan Sukomarto Jumo temnaggung</p>
+          <button class="copy-btn" id="copyAddress" type="button">Salin Alamat</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 10: UCAPAN & DOA (HANYA JAM TANPA TANGGAL & REALTIME FIREBASE) -->
+    <section class="section" id="wishes">
+      <div class="section-inner">
+        <div class="reveal">
+          <p class="eyebrow" id="wishesEyebrow">Words from the Heart</p>
+          <h2 class="section-title" id="wishesTitle">Ucapan &amp; Doa</h2>
+          <p class="section-desc" id="wishesSubtitle">Kirimkan doa terbaik Anda untuk perjalanan baru kami.</p>
+        </div>
+        <form class="rsvp-form reveal" id="wishForm">
+          <div class="form-group">
+            <label for="wishName">Nama</label>
+            <input class="form-control" id="wishName" required placeholder="Nama Anda">
+          </div>
+          <div class="form-group">
+            <label for="wishMessage">Ucapan dan Doa</label>
+            <textarea class="form-control" id="wishMessage" required placeholder="Tuliskan ucapan terbaik Anda..."></textarea>
+          </div>
+          <button class="btn" type="submit">Kirim Ucapan</button>
+          <p class="form-status" id="wishStatus" aria-live="polite"></p>
+        </form>
+        <div class="wishes-list" id="wishesList"></div>
+        <button class="btn btn-outline" id="showAllWishes" type="button" hidden>Lihat semua ucapan ↓</button>
+      </div>
+    </section>
+
+    <!-- BAGIAN 10B: FOTO BARCODE VIRTUAL PHOTO BOOTH (SEBELUM PENUTUP) -->
+    <section class="section" id="barcodeSection" aria-label="Barcode">
+      <div class="section-inner reveal">
+        <figure class="barcode-photo-frame">
+          <img id="barcodePhoto" src="barcode-photobooth.jpg" alt="Barcode" loading="lazy" decoding="async">
+        </figure>
+        <div class="barcode-actions">
+          <button type="button" class="btn btn-outline barcode-download-btn" id="downloadBarcodeBtn">Unduh Foto Barcode</button>
+          <a class="barcode-link-btn" id="barcodeLinkAnchor" href="https://photoboothas.netlify.app/" target="_blank" rel="noopener">Buka Virtual Photo Booth ↗</a>
+          <p class="barcode-qr-note" id="barcodeQrNote">💡 Jika Virtual Photo Booth tidak bisa dibuka lewat link, silakan unduh atau pindai gambar kode QR di atas untuk membukanya.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BAGIAN 11: PENUTUP -->
+    <section class="closing" id="closing">
+      <div class="section-inner reveal">
+        <p class="eyebrow" id="closingEyebrow">Forever Begins Here</p>
+        <figure class="closing-photo-frame">
+          <img id="closingPhoto" src="close.jpg" alt="Foto penutup pengantin" loading="lazy" decoding="async">
+        </figure>
+        <h2 id="closingNames">Septi &amp; Anang</h2>
+        <p id="closingMessage1">Terima kasih telah menjadi bagian dari cerita kami. Kehadiran, doa, dan restu yang Anda berikan adalah kebahagiaan yang begitu berarti bagi kami. Semoga Allah senantiasa melimpahkan keberkahan, menjaga langkah kita dalam kebaikan, dan mempertemukan kita kembali dalam kebahagiaan.</p>
+        <div class="ornament">❦</div>
+        <p id="closingMessage2">Dengan penuh rasa syukur dan kasih, kami menantikan doa restu Anda. Wassalamu’alaikum Warahmatullahi Wabarakatuh.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER + TOMBOL ADMIN DI PALING BAWAH -->
+    <footer>
+      <div><span id="footerCredit">Founded By A&amp;S</span> · <span id="footerNames">SEPTI ♡ ANANG</span> · <span id="footerWeddingDate">30 JANUARI 2027</span></div>
+      <div class="admin-trigger-wrap">
+        <button type="button" class="admin-trigger-btn" id="openAdminLoginBtn">Founded By A&amp;S</button>
+        <button type="button" class="admin-trigger-btn" id="logoutAdminBtn" hidden>Keluar</button>
+      </div>
+    </footer>
+  </main>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div class="admin-modal" id="adminLoginModal" role="dialog" aria-modal="true" aria-label="Login Admin">
+    <div class="admin-box" style="max-width:340px;text-align:center">
+      <div class="admin-header">
+        <h3>Founded By A&amp;S</h3>
+        <button type="button" class="admin-close" id="closeLoginModal">×</button>
+      </div>
+      <p style="font-size:.76rem;color:#d1c4b2;margin-bottom:12px">Masukkan kata sandi untuk mengedit teks, unggah media &amp; mengelola ucapan.</p>
+      <form id="adminLoginForm">
+        <div class="admin-field">
+          <input type="password" class="admin-input" id="adminPasswordInput" placeholder="Kata sandi..." required autocomplete="off" style="text-align:center;letter-spacing:.2em">
+        </div>
+        <button type="submit" class="btn" style="width:100%;margin-top:6px">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL PANEL EDITOR ADMIN LENGKAP (TEKS + UNGGAH MEDIA) -->
+  <div class="admin-modal" id="adminPanelModal" role="dialog" aria-modal="true" aria-label="Panel Editor Admin">
+    <div class="admin-box">
+      <div class="admin-header">
+        <h3>Editor Undangan <span class="admin-badge">HD AUTO-UPDATE</span></h3>
+        <button type="button" class="admin-close" id="closeAdminPanel">×</button>
+      </div>
+
+      <form id="adminEditorForm">
+        <!-- 1. NAMA MEMPELAI & PANGGILAN -->
+        <div class="admin-section-card">
+          <h4>1. Nama Mempelai &amp; Teks Sambutan</h4>
+          <div class="admin-field">
+            <label>Salam Pembuka Profil</label>
+            <input type="text" class="admin-input" id="admCoupleGreeting">
+          </div>
+          <div class="admin-field">
+            <label>Kalimat Pengantar Profil</label>
+            <textarea class="admin-input" id="admCoupleIntro" rows="2"></textarea>
+          </div>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Nama Lengkap Pria</label>
+              <input type="text" class="admin-input" id="admGroomFull">
+            </div>
+            <div class="admin-field">
+              <label>Panggilan Pria</label>
+              <input type="text" class="admin-input" id="admGroomShort">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Keterangan Orang Tua Pria</label>
+            <input type="text" class="admin-input" id="admGroomParents">
+          </div>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Nama Lengkap Wanita</label>
+              <input type="text" class="admin-input" id="admBrideFull">
+            </div>
+            <div class="admin-field">
+              <label>Panggilan Wanita</label>
+              <input type="text" class="admin-input" id="admBrideShort">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Keterangan Orang Tua Wanita</label>
+            <input type="text" class="admin-input" id="admBrideParents">
+          </div>
+        </div>
+
+        <!-- 2. EDIT TEKS AYAT, LOVE STORY & PENUTUP -->
+        <div class="admin-section-card">
+          <h4>2. Teks Ayat, Kisah Cinta &amp; Penutup</h4>
+          <div class="admin-field">
+            <label>Terjemahan Ayat / Quote</label>
+            <textarea class="admin-input" id="admQuoteTranslation" rows="3"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Sumber Ayat / Quote</label>
+            <input type="text" class="admin-input" id="admQuoteSource">
+          </div>
+          <div class="admin-field">
+            <label>Narasi Kisah Cinta (Love Story)</label>
+            <textarea class="admin-input" id="admStoryLongText" rows="4"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Pesan Penutup Utama</label>
+            <textarea class="admin-input" id="admClosingMessage1" rows="3"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Salam Penutup</label>
+            <textarea class="admin-input" id="admClosingMessage2" rows="2"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Teks Footer</label>
+            <input type="text" class="admin-input" id="admFooterCredit">
+          </div>
+        </div>
+
+        <!-- 3. JADWAL, ALAMAT & LINK MAPS AKAD & RESEPSI -->
+        <div class="admin-section-card">
+          <h4>3. Jadwal, Alamat &amp; Link Maps Akad</h4>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Tanggal &amp; Waktu Akad</label>
+              <input type="datetime-local" class="admin-input" id="admAkadDate">
+            </div>
+            <div class="admin-field">
+              <label>Teks Jam Akad</label>
+              <input type="text" class="admin-input" id="admAkadTime">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Nama Tempat Akad</label>
+            <input type="text" class="admin-input" id="admAkadVenue">
+          </div>
+          <div class="admin-field">
+            <label>Alamat Lengkap Akad</label>
+            <textarea class="admin-input" id="admAkadAddress" rows="2"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Link Google Maps Akad</label>
+            <input type="url" class="admin-input" id="admAkadMap">
+          </div>
+        </div>
+
+        <div class="admin-section-card">
+          <h4>4. Jadwal, Alamat &amp; Link Maps Resepsi (Countdown)</h4>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Tanggal &amp; Waktu Resepsi</label>
+              <input type="datetime-local" class="admin-input" id="admResepsiDate">
+            </div>
+            <div class="admin-field">
+              <label>Teks Jam Resepsi</label>
+              <input type="text" class="admin-input" id="admResepsiTime">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Nama Tempat Resepsi</label>
+            <input type="text" class="admin-input" id="admResepsiVenue">
+          </div>
+          <div class="admin-field">
+            <label>Alamat Lengkap Resepsi</label>
+            <textarea class="admin-input" id="admResepsiAddress" rows="2"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Link Google Maps Resepsi</label>
+            <input type="url" class="admin-input" id="admResepsiMap">
+          </div>
+        </div>
+
+        <div class="admin-section-card">
+          <h4>4B. Jadwal, Alamat &amp; Link Maps Ngunduh Mantu</h4>
+          <div class="admin-field">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer">
+              <input type="checkbox" id="admNgunduhEnabled" checked>
+              <span>Tampilkan Kartu Ngunduh Mantu di Undangan</span>
+            </label>
+          </div>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Tanggal &amp; Waktu Ngunduh Mantu</label>
+              <input type="datetime-local" class="admin-input" id="admNgunduhDate">
+            </div>
+            <div class="admin-field">
+              <label>Teks Jam Ngunduh Mantu</label>
+              <input type="text" class="admin-input" id="admNgunduhTime">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Nama Tempat Ngunduh Mantu</label>
+            <input type="text" class="admin-input" id="admNgunduhVenue">
+          </div>
+          <div class="admin-field">
+            <label>Alamat Lengkap Ngunduh Mantu</label>
+            <textarea class="admin-input" id="admNgunduhAddress" rows="2"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Link Google Maps Ngunduh Mantu</label>
+            <input type="url" class="admin-input" id="admNgunduhMap">
+          </div>
+        </div>
+
+        <!-- 5. REKENING & HADIAH -->
+        <div class="admin-section-card">
+          <h4>5. Rekening, Hadiah &amp; WhatsApp RSVP</h4>
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Bank 1</label>
+              <input type="text" class="admin-input" id="admBank1Name">
+            </div>
+            <div class="admin-field">
+              <label>No. Rekening 1</label>
+              <input type="text" class="admin-input" id="admBank1Acc">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Atas Nama Rekening 1</label>
+            <input type="text" class="admin-input" id="admBank1Owner">
+          </div>
+          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Bank 2</label>
+              <input type="text" class="admin-input" id="admBank2Name">
+            </div>
+            <div class="admin-field">
+              <label>No. Rekening 2</label>
+              <input type="text" class="admin-input" id="admBank2Acc">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Atas Nama Rekening 2</label>
+            <input type="text" class="admin-input" id="admBank2Owner">
+          </div>
+          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <div class="admin-row">
+            <div class="admin-field">
+              <label>Bank 3</label>
+              <input type="text" class="admin-input" id="admBank3Name">
+            </div>
+            <div class="admin-field">
+              <label>No. Rekening 3</label>
+              <input type="text" class="admin-input" id="admBank3Acc">
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Atas Nama Rekening 3</label>
+            <input type="text" class="admin-input" id="admBank3Owner">
+          </div>
+          <hr style="border:0;border-top:1px solid rgba(197,164,109,.2);margin:8px 0">
+          <div class="admin-field">
+            <label>Nama Penerima Kado/Hadiah</label>
+            <input type="text" class="admin-input" id="admGiftRecipient">
+          </div>
+          <div class="admin-field">
+            <label>Alamat Pengiriman Hadiah</label>
+            <textarea class="admin-input" id="admGiftAddress" rows="2"></textarea>
+          </div>
+          <div class="admin-field">
+            <label>Nomor WhatsApp RSVP (awali 62)</label>
+            <input type="text" class="admin-input" id="admWaNumber">
+          </div>
+        </div>
+
+        <!-- 6. UNGGAH MEDIA HD -->
+        <div class="admin-section-card">
+          <h4>6. Unggah Media HD (Foto, Barcode, Video &amp; Musik)</h4>
+          <p style="font-size:.66rem;color:#c9b9a3;margin-bottom:8px;line-height:1.45">Foto dioptimalkan ke kualitas HD tajam namun tetap ringan. Aset bawaan tetap aktif jika belum diganti.</p>
+
+          <div class="admin-field">
+            <label>Foto Mempelai Pria (Bawaan: Pria.png)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbGroomPhoto" src="Pria.png" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="groomPhoto" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusGroomPhoto">Pria.png</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Foto Mempelai Wanita (Bawaan: Wanita.png)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbBridePhoto" src="Wanita.png" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="bridePhoto" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusBridePhoto">Wanita.png</span>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label>Foto Love Story 1 (Bawaan: cerita1.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbStory0" src="cerita1.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="story0" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusStory0">cerita1.jpg</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Foto Love Story 2 (Bawaan: cerita2.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbStory1" src="cerita2.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="story1" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusStory1">cerita2.jpg</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Foto Love Story 3 (Bawaan: cerita3.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbStory2" src="cerita3.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="story2" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusStory2">cerita3.jpg</span>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label>Foto Barcode Sebelum Penutup (Bawaan: barcode-photobooth.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbBarcodePhoto" src="barcode-photobooth.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="barcodePhoto" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusBarcodePhoto">barcode-photobooth.jpg</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Link Tujuan di Bawah Barcode (Auto Masuk Saat Diklik)</label>
+            <input type="url" class="admin-input" id="admBarcodeLinkUrl" placeholder="https://...">
+          </div>
+          <div class="admin-field">
+            <label>Teks Tombol Link Barcode</label>
+            <input type="text" class="admin-input" id="admBarcodeLinkLabel" placeholder="Contoh: Buka Virtual Photo Booth ↗">
+          </div>
+
+          <div class="admin-field">
+            <label>Foto Penutup (Bawaan: close.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbClosingPhoto" src="close.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="closingPhoto" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusClosingPhoto">close.jpg</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Background Penutup (Bawaan: fotoclose.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbClosingBg" src="fotoclose.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="closingBg" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusClosingBg">fotoclose.jpg</span>
+            </div>
+          </div>
+
+          <div class="admin-field">
+            <label>Foto Sampul / Cover (Bawaan: cover.jpg)</label>
+            <div class="media-upload-row">
+              <img class="media-thumb-preview" id="thumbCoverPhoto" src="cover.jpg" alt="">
+              <button type="button" class="media-upload-btn" data-media-target="coverPhoto" data-accept="image/*">Unggah Foto</button>
+              <span class="media-status-tag" id="statusCoverPhoto">cover.jpg</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Video Opening (Bawaan: vidio1.mp4)</label>
+            <div class="media-upload-row">
+              <button type="button" class="media-upload-btn" data-media-target="openingVideo" data-accept="video/*">Unggah Video</button>
+              <span class="media-status-tag" id="statusOpeningVideo">vidio1.mp4</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Video Background Bagian (Bawaan: bg.mp4)</label>
+            <div class="media-upload-row">
+              <button type="button" class="media-upload-btn" data-media-target="bgVideo" data-accept="video/*">Unggah Video</button>
+              <span class="media-status-tag" id="statusBgVideo">bg.mp4</span>
+            </div>
+          </div>
+          <div class="admin-field">
+            <label>Musik Latar (Bawaan: music.mp3)</label>
+            <div class="media-upload-row">
+              <button type="button" class="media-upload-btn" data-media-target="musicAudio" data-accept="audio/*">Unggah Audio</button>
+              <span class="media-status-tag" id="statusMusicAudio">music.mp3</span>
+            </div>
+          </div>
+
+          <div class="admin-field" style="margin-top:10px">
+            <label>Foto Galeri (1–15, Bawaan: FOTO (1).jpg – FOTO (15).jpg)</label>
+            <div class="gallery-upload-grid" id="adminGalleryUploadGrid"></div>
+          </div>
+        </div>
+
+        <input type="file" id="adminMediaFileInput" hidden>
+
+        <!-- 7. PUBLIKASI CUSTOM NAMA TAMU -->
+        <div class="admin-section-card">
+          <h4>7. Link Publikasi Custom Nama Tamu</h4>
+          <div class="admin-field">
+            <label>Template Link Publikasi (Tinggal Tambah Nama di Belakangnya)</label>
+            <div class="generated-link-box" id="admBasePublishLinkBox" style="user-select:all"></div>
+            <button type="button" class="copy-btn" id="admCopyBasePublishBtn" style="width:100%;margin-top:6px">Salin Link Dasar (?to=)</button>
+          </div>
+          <div class="admin-field" style="margin-top:10px">
+            <label>Atau Ketik Nama Tamu untuk Otomatis Digabung</label>
+            <input type="text" class="admin-input" id="admCustomGuestInput" placeholder="Contoh: Budi Santoso">
+          </div>
+          <div class="generated-link-box" id="admGeneratedLinkBox" style="user-select:all"></div>
+          <button type="button" class="copy-btn" id="admCopyGuestLinkBtn" style="width:100%;margin-top:8px">Salin Link Undangan Tamu</button>
+        </div>
+
+        <!-- 8. INFO KELOLA UCAPAN -->
+        <div class="admin-section-card">
+          <h4>8. Kelola Ucapan &amp; Doa</h4>
+          <p style="font-size:.72rem;color:#d1c4b2;line-height:1.5">Saat mode Admin aktif, tutup panel ini lalu gulir ke bagian <strong>Ucapan &amp; Doa</strong> untuk menekan tombol <strong>Hapus</strong> pada ucapan yang ingin dihapus secara permanen.</p>
+        </div>
+
+        <div class="admin-actions-bar">
+          <button type="submit" class="btn" id="admSaveAllBtn">Simpan &amp; Auto-Update</button>
+          <button type="button" class="btn btn-outline" id="admResetDefaultBtn">Reset Default</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- FLOATING ELEMENTS -->
+  <div id="wishLoveLayer" aria-hidden="true"></div>
+  <aside id="wishSentBubble" role="status" aria-live="polite">
+    <span class="wish-bubble-icon" id="wishBubbleIcon">💕</span>
+    <div class="wish-bubble-body">
+      <p class="wish-bubble-title">Ucapan &amp; Doa</p>
+      <strong class="wish-bubble-name" id="wishBubbleName"></strong>
+      <p class="wish-bubble-message" id="wishBubbleMessage"></p>
+    </div>
+    <button class="wish-bubble-close" id="wishBubbleClose" type="button" aria-label="Tutup bubble ucapan">×</button>
+  </aside>
+  <div id="fireworksLayer" aria-hidden="true"></div>
+  <div id="siteToast" role="status" aria-live="polite">
+    <span id="siteToastMessage"></span>
+    <button id="closeToast" type="button" aria-label="Tutup notifikasi">×</button>
+  </div>
+  <audio id="weddingMusic" src="music.mp3" loop preload="none"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="autoplay" hidden>♫</button>
+  <button class="back-top" id="backTop" type="button" aria-label="Kembali ke atas">↑</button>
+
+  <script>
+    'use strict';
+
+    /* ============================================================
+       KONFIGURASI FIREBASE REALTIME DATABASE & ASET ASLI
+       ============================================================ */
+    const FIREBASE_DB_URL = 'https://message-sa-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const ADMIN_PASSWORD = atob('MDMxMzI2');
+    let isAdminLoggedIn = sessionStorage.getItem('sa_wedding_admin') === 'true';
+
+    // Seluruh aset bawaan asli dipertahankan 100%
+    const FIXED_ASSETS = {
+      cover: 'cover.jpg',
+      opening: 'vidio1.mp4',
+      sectionBackground: 'bg.mp4',
+      music: 'music.mp3',
+      bridePhoto: 'Wanita.png',
+      groomPhoto: 'Pria.png',
+      storyPhotos: ['cerita1.jpg', 'cerita2.jpg', 'cerita3.jpg'],
+      galleryPattern: 'FOTO ({n}).jpg',
+      barcodePhoto: 'barcode-photobooth.jpg',
+      closingPhoto: 'close.jpg',
+      closingBackground: 'fotoclose.jpg',
+      galleryCount: 15
+    };
+
+    const DEFAULT_CONFIG = {
+      bride: {
+        name: 'Tri Septiyani',
+        shortName: 'Septi',
+        parentsText: 'Putri ke-3\ndari Bapak Sarip dan Ibu Robiyah'
+      },
+      groom: {
+        name: 'Setianang Puji Utomo',
+        shortName: 'Anang',
+        parentsText: 'Putra ke-1\ndari Bapak Sumardi dan Ibu Mumaetun'
+      },
+      texts: {
+        coupleGreeting: 'Assalamu’alaikum\nWarahmatullahi Wabarakatuh',
+        coupleIntro: 'Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putri kami.',
+        quoteTranslation: '“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”',
+        quoteSource: 'QS. Ar-Rum: 21',
+        storyLongText: 'Tidak ada pertemuan yang benar-benar kebetulan. Kami percaya, setiap langkah dan cerita telah membawa kami menuju hari ini. Dari dua perjalanan yang berbeda, Allah mempertemukan kami untuk saling mengenal, belajar, tumbuh, dan akhirnya memilih berjalan bersama. Semoga awal ini menjadi perjalanan penuh cinta, kesabaran, keberkahan, dan doa hingga selamanya.',
+        closingMessage1: 'Terima kasih telah menjadi bagian dari cerita kami. Kehadiran, doa, dan restu yang Anda berikan adalah kebahagiaan yang begitu berarti bagi kami. Semoga Allah senantiasa melimpahkan keberkahan, menjaga langkah kita dalam kebaikan, dan mempertemukan kita kembali dalam kebahagiaan.',
+        closingMessage2: 'Dengan penuh rasa syukur dan kasih, kami menantikan doa restu Anda. Wassalamu’alaikum Warahmatullahi Wabarakatuh.',
+        footerCredit: 'Founded By A&S'
+      },
+      media: {
+        bridePhoto: '',
+        groomPhoto: '',
+        storyPhotos: ['', '', ''],
+        galleryPhotos: Array(15).fill(''),
+        barcodePhoto: '',
+        closingPhoto: '',
+        closingBackground: '',
+        coverPhoto: '',
+        coverVideo: '',
+        openingVideo: '',
+        bgVideo: '',
+        musicAudio: ''
+      },
+      akad: {
+        date: '2027-01-30T08:00',
+        timeText: '08.00 WIB – selesai',
+        venue: 'Kediaman Mempelai Wanita',
+        address: 'Alamat lengkap lokasi akad',
+        mapUrl: 'https://maps.google.com/'
+      },
+      resepsi: {
+        date: '2027-01-30T11:00',
+        timeText: '11.00 WIB – 14.00 WIB',
+        venue: 'Kediaman Mempelai Wanita',
+        address: 'Alamat lengkap lokasi resepsi',
+        mapUrl: 'https://maps.google.com/'
+      },
+      ngunduh: {
+        enabled: true,
+        date: '2027-01-31T10:00',
+        timeText: '10.00 WIB – selesai',
+        venue: 'Kediaman Mempelai Pria',
+        address: 'Alamat lengkap lokasi ngunduh mantu',
+        mapUrl: 'https://maps.google.com/'
+      },
+      banks: [
+        { bank: 'BNI', account: '1543548973', owner: 'Tri septiyani' },
+        { bank: 'BCA', account: '0132510031', owner: 'Tri septiyani' },
+        { bank: 'BCA', account: '0132510031', owner: 'Setianang' }
+      ],
+      barcode: {
+        linkUrl: 'https://photoboothas.netlify.app/',
+        linkLabel: 'Buka Virtual Photo Booth ↗'
+      },
+      gift: {
+        recipient: 'Septiyani',
+        address: 'Tampingan RT2 Rw 4, Tampingan Sukomarto Jumo temnaggung'
+      },
+      waNumber: '6285640568490',
+      updatedAt: 0
+    };
+
+    let CONFIG = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+    let draftMedia = JSON.parse(JSON.stringify(DEFAULT_CONFIG.media));
+    let activeMediaTarget = null;
+
+    const DEMO_WISH_EXAMPLES = [
+      { id: 'demo_1', name: 'Ayu', message: 'HPWD Septi dan Anang, semoga sakinah mawadah warahmah ya!', timeOnly: '09:15 WIB' },
+      { id: 'demo_2', name: 'Rizky', message: 'Selamat Septi dan suami! Semoga makin kompak dan bahagia terus.', timeOnly: '10:02 WIB' },
+      { id: 'demo_3', name: 'Dina', message: 'Selamat Anang dan istri! Langgeng terus sampai kakek nenek ya.', timeOnly: '10:45 WIB' },
+      { id: 'demo_4', name: 'Fajar', message: 'Cie udah sah nih Septi & Anang, semoga penuh berkah dan tawa selalu.', timeOnly: '11:20 WIB' },
+      { id: 'demo_5', name: 'Nadia', message: 'Happy wedding Septi & Anang! Semoga rumah tangganya adem terus.', timeOnly: '12:10 WIB' }
+    ];
+
+    let allWishesData = [];
+
+    /* ============================================================
+       HELPER FUNCTIONS (TERMASUK FORMAT JAM SAJA TANPA TANGGAL)
+       ============================================================ */
+    function syncMobileViewportHeight() {
+      const vh = window.innerHeight * 0.01;
+      document.documentElement.style.setProperty('--app-vh', `${vh}px`);
+    }
+    syncMobileViewportHeight();
+    window.addEventListener('resize', syncMobileViewportHeight, { passive: true });
+
+    const $ = s => document.querySelector(s);
+    function setText(id, value) { const e = document.getElementById(id); if (e) e.textContent = value; }
+    function setMultilineText(id, value) {
+      const e = document.getElementById(id);
+      if (!e) return;
+      e.innerHTML = escapeHTML(value || '').replace(/\n/g, '<br>');
+    }
+    function safeDate(value) {
+      if (!value) return null;
+      const d = new Date(value);
+      return Number.isNaN(d.getTime()) ? null : d;
+    }
+    function formatDate(value) {
+      const d = safeDate(value);
+      return d ? new Intl.DateTimeFormat('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(d) : 'Tanggal akan diumumkan';
+    }
+    function formatTimeOnly(isoOrTime) {
+      if (!isoOrTime) return '';
+      if (/^\d{2}[:.]\d{2}/.test(isoOrTime)) return isoOrTime;
+      const d = safeDate(isoOrTime);
+      if (!d) return '';
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      return `${hh}:${mm} WIB`;
+    }
+    function escapeHTML(str) {
+      return String(str).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' }[c]));
+    }
+    async function copyText(value) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(value);
+        } else {
+          const t = document.createElement('textarea');
+          t.value = value;
+          t.style.position = 'fixed';
+          t.style.opacity = '0';
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand('copy');
+          t.remove();
+        }
+        return true;
+      } catch (e) {
+        window.prompt('Salin teks berikut:', value);
+        return false;
+      }
+    }
+
+    let toastTimer;
+    function showToast(message) {
+      const toast = $('#siteToast');
+      if (!toast) return;
+      setText('siteToastMessage', message);
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+    $('#closeToast').addEventListener('click', () => {
+      clearTimeout(toastTimer);
+      $('#siteToast').classList.remove('show');
+    });
+
+    /* ============================================================
+       KOMPRESI HD NAMUN TETAP RINGAN (ANTI-LEMOT)
+       ============================================================ */
+    function readFileAsDataUrl(file, maxDimension = 1920, quality = 0.92) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error('File kosong'));
+        if (file.type.startsWith('image/')) {
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const img = new Image();
+            img.onload = () => {
+              const canvas = document.createElement('canvas');
+              let w = img.width, h = img.height;
+              const longest = Math.max(w, h);
+              if (longest > maxDimension) {
+                const ratio = maxDimension / longest;
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.imageSmoothingEnabled = true;
+              ctx.imageSmoothingQuality = 'high';
+              ctx.drawImage(img, 0, 0, w, h);
+              const outType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+              const dataUrl = outType === 'image/png' ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', quality);
+              resolve({ dataUrl, label: file.name });
+            };
+            img.onerror = () => resolve({ dataUrl: ev.target.result, label: file.name });
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        } else {
+          const maxBytes = 8 * 1024 * 1024;
+          if (file.size > maxBytes) {
+            return reject(new Error('Ukuran video/audio maksimal 8 MB agar pemutaran tetap mulus.'));
+          }
+          const reader = new FileReader();
+          reader.onload = ev => resolve({ dataUrl: ev.target.result, label: file.name });
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    /* ============================================================
+       FIREBASE REAL-TIME SYNC & AUTO-UPDATE STREAM
+       ============================================================ */
+    let sseDebounceTimer = null;
+
+    function mergeRemoteConfig(remote) {
+      if (!remote || typeof remote !== 'object') return;
+      const prevUpdated = CONFIG.updatedAt || 0;
+      CONFIG = {
+        ...DEFAULT_CONFIG,
+        ...remote,
+        bride: { ...DEFAULT_CONFIG.bride, ...(remote.bride || {}) },
+        groom: { ...DEFAULT_CONFIG.groom, ...(remote.groom || {}) },
+        texts: { ...DEFAULT_CONFIG.texts, ...(remote.texts || {}) },
+        media: {
+          ...DEFAULT_CONFIG.media,
+          ...(remote.media || {}),
+          storyPhotos: Array.isArray(remote.media?.storyPhotos)
+            ? [...remote.media.storyPhotos, '', '', ''].slice(0, 3)
+            : [...DEFAULT_CONFIG.media.storyPhotos],
+          galleryPhotos: Array.isArray(remote.media?.galleryPhotos)
+            ? [...remote.media.galleryPhotos, ...Array(15).fill('')].slice(0, 15)
+            : [...DEFAULT_CONFIG.media.galleryPhotos]
+        },
+        akad: { ...DEFAULT_CONFIG.akad, ...(remote.akad || {}) },
+        resepsi: { ...DEFAULT_CONFIG.resepsi, ...(remote.resepsi || {}) },
+        ngunduh: { ...DEFAULT_CONFIG.ngunduh, ...(remote.ngunduh || {}) },
+        barcode: { ...DEFAULT_CONFIG.barcode, ...(remote.barcode || {}) },
+        gift: { ...DEFAULT_CONFIG.gift, ...(remote.gift || {}) },
+        banks: Array.isArray(remote.banks) && remote.banks.length >= 3
+          ? remote.banks.slice(0, 3)
+          : (Array.isArray(remote.banks) && remote.banks.length > 0
+              ? [...remote.banks, ...DEFAULT_CONFIG.banks.slice(remote.banks.length)].slice(0, 3)
+              : DEFAULT_CONFIG.banks)
+      };
+      draftMedia = JSON.parse(JSON.stringify(CONFIG.media));
+      try {
+        localStorage.setItem('sa_wedding_config_cache', JSON.stringify(CONFIG));
+      } catch (e) {}
+      renderAllDynamicContent();
+      if (remote.updatedAt && remote.updatedAt !== prevUpdated && prevUpdated !== 0 && !isAdminLoggedIn) {
+        showToast('Undangan & hitung mundur telah diperbarui ✨');
+      }
+    }
+
+    function parseWishesObject(data) {
+      const list = [];
+      if (data && typeof data === 'object') {
+        Object.entries(data).forEach(([key, val]) => {
+          if (val && val.name && val.message) {
+            list.push({
+              id: key,
+              name: val.name,
+              message: val.message,
+              timeOnly: val.timeOnly || formatTimeOnly(val.createdAt) || '',
+              createdAt: val.createdAt || ''
+            });
+          }
+        });
+      }
+      list.sort((a, b) => (b.createdAt || '').localeCompare(a.createdAt || ''));
+      allWishesData = list.length ? list : [...DEMO_WISH_EXAMPLES];
+      renderWishesList();
+    }
+
+    async function loadConfigOnly() {
+      const cfgRes = await fetch(`${FIREBASE_DB_URL}/weddingConfig.json?t=${Date.now()}`, { cache: 'no-store' });
+      if (cfgRes.ok) {
+        const remoteCfg = await cfgRes.json();
+        if (remoteCfg) mergeRemoteConfig(remoteCfg);
+      }
+    }
+
+    async function loadInitialFirebaseData() {
+      try {
+        const [cfgRes, wishRes] = await Promise.all([
+          fetch(`${FIREBASE_DB_URL}/weddingConfig.json?t=${Date.now()}`, { cache: 'no-store' }),
+          fetch(`${FIREBASE_DB_URL}/weddingWishes.json?t=${Date.now()}`, { cache: 'no-store' })
+        ]);
+        if (cfgRes.ok) {
+          const remoteCfg = await cfgRes.json();
+          if (remoteCfg) mergeRemoteConfig(remoteCfg);
+        }
+        if (wishRes.ok) {
+          const remoteWishes = await wishRes.json();
+          parseWishesObject(remoteWishes);
+        } else {
+          allWishesData = [...DEMO_WISH_EXAMPLES];
+          renderWishesList();
+        }
+      } catch (err) {
+        const cached = localStorage.getItem('sa_wedding_config_cache');
+        if (cached) {
+          try {
+            CONFIG = JSON.parse(cached);
+            draftMedia = JSON.parse(JSON.stringify(CONFIG.media || DEFAULT_CONFIG.media));
+          } catch (e) {}
+        }
+        renderAllDynamicContent();
+        if (!allWishesData.length) {
+          allWishesData = [...DEMO_WISH_EXAMPLES];
+          renderWishesList();
+        }
+      }
+    }
+
+    function scheduleConfigSync() {
+      clearTimeout(sseDebounceTimer);
+      sseDebounceTimer = setTimeout(() => {
+        loadConfigOnly().catch(() => {});
+      }, 150);
+    }
+
+    function startFirebaseRealtimeStream() {
+      if (typeof EventSource === 'undefined') {
+        setInterval(() => loadConfigOnly().catch(() => {}), 5000);
+        return;
+      }
+      try {
+        const es = new EventSource(`${FIREBASE_DB_URL}/.json`);
+        es.addEventListener('put', e => {
+          try {
+            const payload = JSON.parse(e.data);
+            if (!payload || !payload.path) return;
+            if (payload.path === '/') {
+              if (payload.data && payload.data.weddingConfig) mergeRemoteConfig(payload.data.weddingConfig);
+              if (payload.data && payload.data.weddingWishes !== undefined) parseWishesObject(payload.data.weddingWishes);
+            } else if (payload.path.startsWith('/weddingConfig')) {
+              scheduleConfigSync();
+            } else if (payload.path.startsWith('/weddingWishes')) {
+              fetch(`${FIREBASE_DB_URL}/weddingWishes.json?t=${Date.now()}`, { cache: 'no-store' })
+                .then(r => r.json())
+                .then(parseWishesObject)
+                .catch(() => {});
+            }
+          } catch (err) {}
+        });
+        es.addEventListener('patch', () => scheduleConfigSync());
+      } catch (err) {
+        setInterval(() => loadConfigOnly().catch(() => {}), 5000);
+      }
+    }
+
+    async function saveConfigToFirebase(newConfig) {
+      newConfig.updatedAt = Date.now();
+      const res = await fetch(`${FIREBASE_DB_URL}/weddingConfig.json`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newConfig)
+      });
+      if (!res.ok) throw new Error('Gagal menyimpan ke Firebase');
+      mergeRemoteConfig(newConfig);
+    }
+
+    async function postWishToFirebase(name, message) {
+      const now = new Date();
+      const payload = {
+        name,
+        message,
+        timeOnly: formatTimeOnly(now.toISOString()),
+        createdAt: now.toISOString()
+      };
+      const res = await fetch(`${FIREBASE_DB_URL}/weddingWishes.json`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Gagal mengirim ucapan');
+      const result = await res.json();
+      return { id: result.name, ...payload };
+    }
+
+    async function deleteWishFromFirebase(wishId) {
+      if (!isAdminLoggedIn) return;
+      if (!confirm('Hapus ucapan dan doa ini secara permanen?')) return;
+      try {
+        if (!wishId.startsWith('demo_')) {
+          const res = await fetch(`${FIREBASE_DB_URL}/weddingWishes/${encodeURIComponent(wishId)}.json`, {
+            method: 'DELETE'
+          });
+          if (!res.ok) throw new Error('Gagal menghapus di server');
+        }
+        allWishesData = allWishesData.filter(w => w.id !== wishId);
+        renderWishesList();
+        showToast('Ucapan berhasil dihapus ✓');
+      } catch (err) {
+        showToast('Gagal menghapus ucapan. Periksa koneksi internet.');
+      }
+    }
+
+    /* ============================================================
+       RENDER KONTEN DINAMIS & MEDIA KE HALAMAN
+       ============================================================ */
+    function initCoverHearts() {
+      const layer = $('#coverHeartsLayer');
+      if (!layer || layer.dataset.initialized === 'true') return;
+      layer.dataset.initialized = 'true';
+      const symbols = ['♥', '♡', '❤', '💕'];
+      const count = 12;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement('span');
+        el.className = 'cover-flying-heart';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.round(8 + (i * (84 / (count - 1))) + ((Math.random() - 0.5) * 5))}%`;
+        el.style.fontSize = `${(0.72 + (i % 3) * 0.22).toFixed(2)}rem`;
+        el.style.setProperty('--drift-x', `${Math.round((Math.random() - 0.5) * 44)}px`);
+        el.style.setProperty('--dur', `${(5.6 + (i % 4) * 1.1).toFixed(1)}s`);
+        el.style.setProperty('--delay', `${(i * 0.55).toFixed(2)}s`);
+        layer.appendChild(el);
+      }
+    }
+
+    function shouldVideoPlayNow(videoEl) {
+      if (!videoEl || document.hidden) return false;
+      const cover = $('#cover');
+      const coverOpen = cover && !cover.classList.contains('closed');
+      
+      if (coverOpen) return false;
+      if (videoEl.id === 'heroVideo') {
+        const rect = videoEl.getBoundingClientRect();
+        return rect.bottom > -120 && rect.top < window.innerHeight + 120;
+      }
+      if (videoEl.id === 'sharedSectionBackground') {
+        return true;
+      }
+      return true;
+    }
+
+    function syncAllVideoPlayback() {
+      ['#heroVideo', '#sharedSectionBackground'].forEach(sel => {
+        const vid = $(sel);
+        if (!vid) return;
+        if (shouldVideoPlayNow(vid)) {
+          if (vid.readyState === 0) vid.load();
+          vid.play().catch(() => {});
+        } else if (!vid.paused) {
+          vid.pause();
+        }
+      });
+    }
+
+    function ensureLoopingVideo(videoEl) {
+      if (!videoEl) return;
+      videoEl.loop = true;
+      videoEl.setAttribute('loop', '');
+      videoEl.muted = true;
+      videoEl.defaultMuted = true;
+      videoEl.playsInline = true;
+      videoEl.setAttribute('playsinline', '');
+      videoEl.setAttribute('webkit-playsinline', '');
+      if (!videoEl.dataset.loopGuardAttached) {
+        videoEl.dataset.loopGuardAttached = 'true';
+        videoEl.addEventListener('ended', () => {
+          videoEl.currentTime = 0;
+          if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
+        });
+        videoEl.addEventListener('pause', () => {
+          if (shouldVideoPlayNow(videoEl)) {
+            videoEl.play().catch(() => {});
+          }
+        });
+        videoEl.addEventListener('stalled', () => {
+          if (shouldVideoPlayNow(videoEl)) {
+            videoEl.load();
+            videoEl.play().catch(() => {});
+          }
+        });
+        videoEl.addEventListener('error', () => {
+          const srcEl = videoEl.querySelector('source');
+          const fallback = srcEl && srcEl.dataset.fallbackSrc;
+          if (fallback && srcEl.getAttribute('src') !== fallback) {
+            srcEl.setAttribute('src', fallback);
+            videoEl.load();
+            if (shouldVideoPlayNow(videoEl)) videoEl.play().catch(() => {});
+          }
+        });
+      }
+      if (shouldVideoPlayNow(videoEl)) {
+        videoEl.play().catch(() => {});
+      }
+    }
+
+    function applyMediaSource(videoEl, sourceEl, customSrc, fallbackSrc) {
+      const targetSrc = customSrc || fallbackSrc;
+      if (videoEl) ensureLoopingVideo(videoEl);
+      if (sourceEl && sourceEl.getAttribute('src') !== targetSrc) {
+        sourceEl.setAttribute('src', targetSrc);
+        if (videoEl) {
+          videoEl.load();
+          ensureLoopingVideo(videoEl);
+        }
+      }
+    }
+
+    function renderAllDynamicContent() {
+      const b = CONFIG.bride;
+      const g = CONFIG.groom;
+      const t = CONFIG.texts || DEFAULT_CONFIG.texts;
+      const m = CONFIG.media || DEFAULT_CONFIG.media;
+      const pairShort = `${g.shortName} & ${b.shortName}`;
+
+      document.title = `Undangan Pernikahan ${pairShort}`;
+      setText('closingNames', pairShort);
+      setText('footerNames', `${g.shortName} ♡ ${b.shortName}`.toLocaleUpperCase('id-ID'));
+
+      const resepsiDateObj = safeDate(CONFIG.resepsi.date) || new Date();
+      setText('footerWeddingDate', new Intl.DateTimeFormat('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(resepsiDateObj).toLocaleUpperCase('id-ID'));
+
+      setMultilineText('coupleGreeting', t.coupleGreeting);
+      setText('coupleIntro', t.coupleIntro);
+      setText('quoteTranslation', t.quoteTranslation);
+      setText('quoteSource', t.quoteSource);
+      setText('storyLongText', t.storyLongText);
+      setText('closingMessage1', t.closingMessage1);
+      setText('closingMessage2', t.closingMessage2);
+      setText('footerCredit', t.footerCredit);
+
+      setText('brideFullName', b.name);
+      setText('brideName', b.shortName);
+      setText('brideParents', b.parentsText || '');
+      setText('groomFullName', g.name);
+      setText('groomName', g.shortName);
+      setText('groomParents', g.parentsText || '');
+
+      if ($('#bridePhoto')) $('#bridePhoto').src = m.bridePhoto || FIXED_ASSETS.bridePhoto;
+      if ($('#groomPhoto')) $('#groomPhoto').src = m.groomPhoto || FIXED_ASSETS.groomPhoto;
+      if ($('#barcodePhoto')) $('#barcodePhoto').src = m.barcodePhoto || FIXED_ASSETS.barcodePhoto;
+      const bc = CONFIG.barcode || DEFAULT_CONFIG.barcode;
+      const bcAnchor = $('#barcodeLinkAnchor');
+      if (bcAnchor) {
+        const rawHref = (bc.linkUrl || '').trim();
+        const validHref = rawHref ? (/^https?:\/\//i.test(rawHref) ? rawHref : `https://${rawHref}`) : '#';
+        bcAnchor.href = validHref;
+        bcAnchor.textContent = bc.linkLabel || rawHref || 'Buka Link ↗';
+        bcAnchor.hidden = !rawHref;
+      }
+      if ($('#closingPhoto')) $('#closingPhoto').src = m.closingPhoto || FIXED_ASSETS.closingPhoto;
+      document.documentElement.style.setProperty(
+        '--closing-bg-image',
+        `url('${m.closingBackground || FIXED_ASSETS.closingBackground}')`
+      );
+
+      for (let i = 0; i < 3; i++) {
+        const sImg = $(`#storyImg${i}`);
+        if (sImg) sImg.src = (m.storyPhotos && m.storyPhotos[i]) || FIXED_ASSETS.storyPhotos[i];
+      }
+
+      if ($('#coverPhoto')) $('#coverPhoto').src = m.coverPhoto || FIXED_ASSETS.cover;
+      applyMediaSource($('#heroVideo'), $('#openingVideoSource'), m.openingVideo, FIXED_ASSETS.opening);
+      const bgVid = $('#sharedSectionBackground');
+      const bgSrc = bgVid ? bgVid.querySelector('source') : null;
+      if (bgVid && bgSrc) {
+        applyMediaSource(bgVid, bgSrc, m.bgVideo, FIXED_ASSETS.sectionBackground);
+      }
+      const audioEl = $('#weddingMusic');
+      const targetMusic = m.musicAudio || FIXED_ASSETS.music;
+      if (audioEl && audioEl.getAttribute('src') !== targetMusic) {
+        const wasPlaying = !audioEl.paused;
+        audioEl.setAttribute('src', targetMusic);
+        audioEl.load();
+        if (wasPlaying) audioEl.play().catch(() => {});
+      }
+
+      const a = CONFIG.akad;
+      const r = CONFIG.resepsi;
+      setText('akadDateText', formatDate(a.date));
+      setText('akadTimeText', a.timeText);
+      setText('akadVenue', a.venue);
+      setText('akadAddress', a.address);
+      if ($('#akadMap')) $('#akadMap').href = a.mapUrl || '#';
+
+      setText('resepsiDateText', formatDate(r.date));
+      setText('resepsiTimeText', r.timeText);
+      setText('resepsiVenue', r.venue);
+      setText('resepsiAddress', r.address);
+      if ($('#resepsiMap')) $('#resepsiMap').href = r.mapUrl || '#';
+
+      const nm = CONFIG.ngunduh || DEFAULT_CONFIG.ngunduh;
+      const nmCard = $('#ngunduhCard');
+      if (nmCard) nmCard.hidden = nm.enabled === false;
+      setText('ngunduhDateText', formatDate(nm.date));
+      setText('ngunduhTimeText', nm.timeText);
+      setText('ngunduhVenue', nm.venue);
+      setText('ngunduhAddress', nm.address);
+      if ($('#ngunduhMap')) $('#ngunduhMap').href = nm.mapUrl || '#';
+
+      renderBankCards();
+      setText('giftRecipient', CONFIG.gift.recipient);
+      setText('giftAddressText', CONFIG.gift.address);
+
+      refreshGalleryImages();
+      updateCountdown();
+      renderWishesList();
+    }
+
+    function renderBankCards() {
+      const grid = $('#bankGrid');
+      if (!grid) return;
+      grid.innerHTML = CONFIG.banks.map((item, idx) => `
+        <article class="bank-card reveal revealed">
+          <h3><span class="moving-icon">💳</span> ${escapeHTML(item.bank)}</h3>
+          <p>${escapeHTML(item.account)}</p>
+          <p>A.N. ${escapeHTML(item.owner)}</p>
+          <button class="copy-btn" type="button" data-bank-index="${idx}">Salin Nomor Rekening</button>
+        </article>
+      `).join('');
+
+      grid.querySelectorAll('[data-bank-index]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const bank = CONFIG.banks[Number(btn.dataset.bankIndex)];
+          if (!bank) return;
+          const ok = await copyText(bank.account);
+          if (ok) {
+            btn.textContent = 'Nomor Disalin ✓';
+            showToast('Nomor rekening berhasil disalin ✓');
+          }
+          setTimeout(() => { btn.textContent = 'Salin Nomor Rekening'; }, 1800);
+        });
+      });
+    }
+
+    /* ============================================================
+       COUNTDOWN AUTO-UPDATE, GALLERY, LIGHTBOX & INTERAKSI
+       ============================================================ */
+    let lastCountdownSignature = '';
+
+    function updateCountdown() {
+      const target = safeDate(CONFIG.resepsi.date);
+      const container = $('#countdown');
+      if (!container) return;
+      if (!target) {
+        container.textContent = 'Tanggal acara belum diatur.';
+        return;
+      }
+      const diff = target.getTime() - Date.now();
+      if (diff <= 0) {
+        const doneHtml = '<div class="countdown-box"><span class="countdown-number">♥</span><span class="countdown-label">Hari Bahagia</span></div>';
+        if (lastCountdownSignature !== 'DONE') {
+          lastCountdownSignature = 'DONE';
+          container.innerHTML = doneHtml;
+        }
+        return;
+      }
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const minutes = Math.floor((diff % 3600000) / 60000);
+      const seconds = Math.floor((diff % 60000) / 1000);
+      const sig = `${days}:${hours}:${minutes}:${seconds}`;
+      if (sig === lastCountdownSignature) return;
+      lastCountdownSignature = sig;
+
+      const values = [
+        ['Hari', days],
+        ['Jam', hours],
+        ['Menit', minutes],
+        ['Detik', seconds]
+      ];
+      container.innerHTML = values.map(([label, value]) =>
+        `<div class="countdown-box"><span class="countdown-number">${value}</span><span class="countdown-label">${label}</span></div>`
+      ).join('');
+    }
+
+    let lightboxPhotos = [];
+    let currentLightboxIndex = 0;
+
+    function getGalleryPhotoSrc(index) {
+      const custom = CONFIG.media && Array.isArray(CONFIG.media.galleryPhotos) ? CONFIG.media.galleryPhotos[index] : '';
+      return custom || FIXED_ASSETS.galleryPattern.replace('{n}', index + 1);
+    }
+
+    function refreshGalleryImages() {
+      const gallery = $('#galleryGrid');
+      if (!gallery) return;
+      lightboxPhotos = [];
+      const buttons = gallery.querySelectorAll('.gallery-item');
+      for (let i = 0; i < FIXED_ASSETS.galleryCount; i++) {
+        const src = getGalleryPhotoSrc(i);
+        const alt = `Galeri pernikahan ${i + 1}`;
+        lightboxPhotos.push({ src, alt });
+        if (buttons[i]) {
+          const img = buttons[i].querySelector('img');
+          if (img) img.src = src;
+        }
+      }
+    }
+
+    function initGallery() {
+      const gallery = $('#galleryGrid');
+      const wrap = $('#galleryCarouselWrap');
+      if (!gallery || gallery.dataset.initialized === 'true') return;
+      gallery.dataset.initialized = 'true';
+      lightboxPhotos = [];
+
+      for (let i = 1; i <= FIXED_ASSETS.galleryCount; i++) {
+        const idx = i - 1;
+        const src = getGalleryPhotoSrc(idx);
+        const alt = `Galeri pernikahan ${i}`;
+        lightboxPhotos.push({ src, alt });
+
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'gallery-item';
+        button.setAttribute('aria-label', `Lihat foto ${i}`);
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        button.appendChild(img);
+        button.addEventListener('click', () => {
+          if (wrap) wrap.classList.add('nav-active');
+          showLightbox(img.src, img.alt, idx);
+        });
+        gallery.appendChild(button);
+      }
+
+      const prevBtn = $('#galleryPrevBtn'), nextBtn = $('#galleryNextBtn');
+      const scrollGalleryBy = (dir) => {
+        const firstCard = gallery.querySelector('.gallery-item');
+        const step = firstCard ? firstCard.getBoundingClientRect().width + 12 : gallery.clientWidth * 0.85;
+        gallery.scrollBy({ left: dir * step, behavior: 'smooth' });
+      };
+      if (prevBtn) prevBtn.addEventListener('click', e => { e.stopPropagation(); scrollGalleryBy(-1); });
+      if (nextBtn) nextBtn.addEventListener('click', e => { e.stopPropagation(); scrollGalleryBy(1); });
+
+      $('#closeLightbox').addEventListener('click', hideLightbox);
+      $('#lightboxPrev').addEventListener('click', () => stepLightbox(-1));
+      $('#lightboxNext').addEventListener('click', () => stepLightbox(1));
+      $('#lightbox').addEventListener('click', e => { if (e.target.id === 'lightbox') hideLightbox(); });
+    }
+
+    function initStoryLightbox() {
+      document.querySelectorAll('.story-lightbox-trigger').forEach(img => {
+        img.addEventListener('click', () => showLightbox(img.src, img.alt, -1));
+      });
+      const barcodeImg = $('#barcodePhoto');
+      if (barcodeImg) {
+        barcodeImg.addEventListener('click', () => showLightbox(barcodeImg.src, barcodeImg.alt, -1));
+      }
+    }
+
+    function showLightbox(src, alt, index = -1) {
+      currentLightboxIndex = index;
+      $('#lightboxImage').src = src;
+      $('#lightboxImage').alt = alt;
+      const showNav = index >= 0 && lightboxPhotos.length > 1;
+      $('#lightboxPrev').hidden = !showNav;
+      $('#lightboxNext').hidden = !showNav;
+      $('#lightbox').classList.add('active');
+      document.body.classList.add('no-scroll');
+    }
+
+    function stepLightbox(direction) {
+      if (currentLightboxIndex < 0 || !lightboxPhotos.length) return;
+      currentLightboxIndex = (currentLightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+      const item = lightboxPhotos[currentLightboxIndex];
+      $('#lightboxImage').src = item.src;
+      $('#lightboxImage').alt = item.alt;
+    }
+
+    function hideLightbox() {
+      $('#lightbox').classList.remove('active');
+      document.body.classList.remove('no-scroll');
+    }
+
+    /* ============================================================
+       RSVP & UCAPAN (JAM SAJA TANPA TANGGAL) + BUBBLE SLIDESHOW
+       ============================================================ */
+    $('#copyAddress').addEventListener('click', async () => {
+      const ok = await copyText(`${CONFIG.gift.recipient}\n${CONFIG.gift.address}`);
+      if (ok) {
+        $('#copyAddress').textContent = 'Alamat Disalin ✓';
+        showToast('Alamat berhasil disalin ✓');
+      }
+      setTimeout(() => { $('#copyAddress').textContent = 'Salin Alamat'; }, 1800);
+    });
+
+    $('#downloadBarcodeBtn').addEventListener('click', async () => {
+      const img = $('#barcodePhoto');
+      if (!img || !img.src) return;
+      const src = img.src;
+      try {
+        if (src.startsWith('data:')) {
+          const a = document.createElement('a');
+          a.href = src;
+          a.download = 'barcode-undangan.png';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+        } else {
+          const res = await fetch(src);
+          const blob = await res.blob();
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = blobUrl;
+          a.download = 'barcode-undangan.jpg';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        }
+        showToast('Foto barcode berhasil diunduh ✓');
+      } catch (e) {
+        const a = document.createElement('a');
+        a.href = src;
+        a.download = 'barcode-undangan.jpg';
+        a.target = '_blank';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      }
+    });
+
+    $('#rsvpForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const status = $('#rsvpStatus');
+      const name = $('#rsvpName').value.trim();
+      const attendance = $('#rsvpAttendance').value;
+      const guests = $('#rsvpGuests').value;
+      if (!name || !attendance) {
+        status.textContent = 'Mohon lengkapi nama dan konfirmasi kehadiran.';
+        return;
+      }
+      const pair = `${CONFIG.groom.shortName} & ${CONFIG.bride.shortName}`;
+      const message = `Assalamu’alaikum, saya ingin mengonfirmasi undangan pernikahan ${pair}.%0A%0ANama: ${encodeURIComponent(name)}%0AKehadiran: ${encodeURIComponent(attendance)}%0AJumlah tamu: ${encodeURIComponent(guests)}%0A%0ATerima kasih.`;
+      const number = (CONFIG.waNumber || '').replace(/[^0-9]/g, '');
+      if (number) {
+        window.open(`https://wa.me/${number}?text=${message}`, '_blank', 'noopener');
+        status.textContent = 'WhatsApp dibuka untuk mengirim konfirmasi.';
+        showToast('RSVP siap dikirim melalui WhatsApp 💌');
+      } else {
+        status.textContent = 'Nomor WhatsApp belum diatur di panel admin.';
+      }
+    });
+
+    function makeCoupleReply(message) {
+      const initials = `${CONFIG.bride.shortName.charAt(0)}&${CONFIG.groom.shortName.charAt(0)}`.toUpperCase();
+      return /do.?a|aamiin|amin|allah|berkah|semoga|barakallah/i.test(message)
+        ? `⤷ ${initials}: Aamiin 🤲 Terima kasih atas doa baiknya ✨`
+        : `⤷ ${initials}: Thank you ✨ Terima kasih atas ucapan baiknya.`;
+    }
+
+    function renderWishesList() {
+      const list = $('#wishesList');
+      if (!list) return;
+      list.innerHTML = '';
+      allWishesData.forEach(item => {
+        const article = document.createElement('article');
+        article.className = 'wish-item floating-wish';
+
+        const headerRow = document.createElement('div');
+        headerRow.className = 'wish-header-row';
+
+        const heading = document.createElement('strong');
+        heading.textContent = item.name;
+
+        const timeSpan = document.createElement('span');
+        timeSpan.className = 'wish-time';
+        timeSpan.textContent = item.timeOnly || formatTimeOnly(item.createdAt) || '';
+
+        headerRow.append(heading, timeSpan);
+
+        const paragraph = document.createElement('p');
+        paragraph.textContent = item.message;
+
+        const reply = document.createElement('small');
+        reply.className = 'wish-reply';
+        reply.textContent = makeCoupleReply(item.message);
+
+        article.append(headerRow, paragraph, reply);
+
+        if (isAdminLoggedIn) {
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'wish-delete-btn';
+          delBtn.textContent = 'Hapus';
+          delBtn.addEventListener('click', () => deleteWishFromFirebase(item.id));
+          article.appendChild(delBtn);
+        }
+
+        list.appendChild(article);
+      });
+      updateWishVisibility();
+    }
+
+    function updateWishVisibility() {
+      const list = $('#wishesList');
+      const items = [...list.querySelectorAll('.wish-item')];
+      const button = $('#showAllWishes');
+      const expanded = list.classList.contains('show-all');
+      items.forEach((item, index) => { item.hidden = !expanded && index >= 3; });
+      button.hidden = items.length <= 3;
+      button.textContent = expanded ? 'Tampilkan lebih sedikit ↑' : `Lihat selengkapnya (${items.length}) ↓`;
+    }
+
+    $('#showAllWishes').addEventListener('click', () => {
+      $('#wishesList').classList.toggle('show-all');
+      updateWishVisibility();
+    });
+
+    function launchWishLoves(button) {
+      const layer = $('#wishLoveLayer');
+      if (!layer || !button) return;
+      const rect = button.getBoundingClientRect();
+      const originX = rect.left + rect.width / 2;
+      const originY = rect.top + rect.height / 2;
+      ['♥', '♡', '❤', '💕', '♥', '♡'].forEach((symbol, index) => {
+        const heart = document.createElement('span');
+        heart.className = 'wish-flying-love';
+        heart.textContent = symbol;
+        heart.style.left = (originX + (Math.random() - .5) * 34) + 'px';
+        heart.style.top = (originY + (Math.random() - .5) * 8) + 'px';
+        heart.style.setProperty('--love-x', ((Math.random() - .5) * 105) + 'px');
+        heart.style.setProperty('--love-r', ((Math.random() - .5) * 65) + 'deg');
+        heart.style.animationDelay = (index * 55) + 'ms';
+        layer.appendChild(heart);
+        heart.addEventListener('animationend', () => heart.remove(), { once: true });
+      });
+    }
+
+    $('#wishForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const status = $('#wishStatus');
+      const submitBtn = e.target.querySelector('button[type="submit"]');
+      const name = $('#wishName').value.trim();
+      const message = $('#wishMessage').value.trim();
+      if (!name || !message) {
+        status.textContent = 'Mohon isi nama dan ucapan Anda.';
+        return;
+      }
+      launchWishLoves(submitBtn);
+      submitBtn.disabled = true;
+      status.textContent = 'Mengirim ucapan...';
+      try {
+        const saved = await postWishToFirebase(name, message);
+        allWishesData = allWishesData.filter(w => !w.id.startsWith('demo_'));
+        allWishesData.unshift(saved);
+        renderWishesList();
+        showWishSentBubble(saved.name, saved.message);
+        status.textContent = 'Terima kasih, ucapan Anda telah dipublikasikan 💐';
+        showToast('Ucapan & doa berhasil dikirim ✓');
+        $('#wishMessage').value = '';
+      } catch (err) {
+        status.textContent = 'Gagal mengirim ucapan. Coba periksa koneksi internet Anda.';
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+
+    /* BUBBLE SLIDESHOW UCAPAN */
+    const BUBBLE_ICONS = ['💕', '💍'];
+    let wishSlideshowIndex = 0;
+    let wishSlideshowInterval = null;
+    let wishBubbleDismissed = false;
+    let wishSwapTimer = null;
+
+    function displayBubbleSlide(item, titleText = 'Ucapan & Doa', slideIdx = 0) {
+      const bubble = $('#wishSentBubble');
+      if (!bubble || !item) return;
+      setText('wishBubbleName', item.name);
+      setText('wishBubbleMessage', item.message);
+      setText('wishBubbleIcon', BUBBLE_ICONS[slideIdx % BUBBLE_ICONS.length]);
+      const titleEl = bubble.querySelector('.wish-bubble-title');
+      if (titleEl) titleEl.textContent = titleText;
+      bubble.classList.add('is-visible');
+    }
+
+    function advanceWishSlideshow() {
+      if (wishBubbleDismissed) return;
+      const cover = $('#cover');
+      if (cover && !cover.classList.contains('closed')) return;
+      if (!allWishesData.length) return;
+
+      const bubble = $('#wishSentBubble');
+      const idx = wishSlideshowIndex % allWishesData.length;
+      const current = allWishesData[idx];
+
+      if (bubble && bubble.classList.contains('is-visible')) {
+        bubble.classList.add('is-swapping');
+        clearTimeout(wishSwapTimer);
+        wishSwapTimer = setTimeout(() => {
+          displayBubbleSlide(current, 'Ucapan & Doa', idx);
+          bubble.classList.remove('is-swapping');
+        }, 220);
+      } else {
+        displayBubbleSlide(current, 'Ucapan & Doa', idx);
+      }
+      wishSlideshowIndex = (wishSlideshowIndex + 1) % allWishesData.length;
+    }
+
+    function startWishSlideshow() {
+      if (wishBubbleDismissed) return;
+      advanceWishSlideshow();
+      clearInterval(wishSlideshowInterval);
+      wishSlideshowInterval = setInterval(advanceWishSlideshow, 4500);
+    }
+
+    function showWishSentBubble(name, message) {
+      wishBubbleDismissed = false;
+      displayBubbleSlide({ name, message }, 'Ucapan Baru Diterima', 0);
+      clearInterval(wishSlideshowInterval);
+      wishSlideshowInterval = setInterval(advanceWishSlideshow, 4500);
+    }
+
+    $('#wishBubbleClose').addEventListener('click', () => {
+      wishBubbleDismissed = true;
+      clearTimeout(wishSwapTimer);
+      clearInterval(wishSlideshowInterval);
+      $('#wishSentBubble').classList.remove('is-visible', 'is-swapping');
+    });
+
+    /* ============================================================
+       OPEN INVITATION & ANIMATIONS
+       ============================================================ */
+    function launchFireworks() {
+      const layer = $('#fireworksLayer');
+      if (!layer) return;
+      layer.replaceChildren();
+      [[20, 28], [78, 24], [50, 40], [32, 58], [72, 62]].forEach((p, i) => {
+        const spark = document.createElement('span');
+        spark.className = 'firework';
+        spark.style.left = p[0] + '%';
+        spark.style.top = p[1] + '%';
+        spark.style.animationDelay = (i * .38) + 's';
+        layer.appendChild(spark);
+      });
+      setTimeout(() => layer.replaceChildren(), 4300);
+    }
+
+    function openInvitationNow() {
+      const cover = $('#cover'), main = $('#mainContent');
+      main.style.display = 'block';
+      main.classList.add('visible');
+      cover.classList.add('closed');
+      document.body.classList.remove('no-scroll');
+      window.scrollTo(0, 0);
+      const heroVid = $('#heroVideo');
+      if (heroVid && heroVid.readyState < 2) {
+        try { heroVid.load(); } catch (e) {}
+      }
+      syncAllVideoPlayback();
+      setTimeout(syncAllVideoPlayback, 250);
+      launchFireworks();
+      showToast(`Selamat datang di Wedding Invitation ${CONFIG.groom.shortName} & ${CONFIG.bride.shortName} 🤍`);
+      const music = $('#weddingMusic'), musicButton = $('#musicToggle');
+      musicButton.hidden = false;
+      music.play().then(() => {
+        musicButton.classList.add('playing');
+        musicButton.textContent = '♫';
+      }).catch(() => {});
+      setTimeout(initReveal, 100);
+      startWishSlideshow();
+    }
+
+    let revealObserver;
+    function initReveal() {
+      const elements = document.querySelectorAll('.reveal');
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach(el => el.classList.add('revealed'));
+        return;
+      }
+      if (revealObserver) revealObserver.disconnect();
+      revealObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('revealed');
+        else entry.target.classList.remove('revealed');
+      }), { threshold: .14, rootMargin: '0px 0px -4% 0px' });
+      elements.forEach(el => revealObserver.observe(el));
+    }
+
+    /* ============================================================
+       SISTEM ADMIN (FOUNDED S&A, EDITOR TEKS & UNGGAH MEDIA HD)
+       ============================================================ */
+    function renderAdminGalleryUploadSlots() {
+      const grid = $('#adminGalleryUploadGrid');
+      if (!grid) return;
+      grid.innerHTML = '';
+      for (let i = 0; i < FIXED_ASSETS.galleryCount; i++) {
+        const customSrc = draftMedia.galleryPhotos && draftMedia.galleryPhotos[i];
+        const slot = document.createElement('div');
+        slot.className = 'gallery-slot-box';
+
+        const img = document.createElement('img');
+        img.src = customSrc || FIXED_ASSETS.galleryPattern.replace('{n}', i + 1);
+        img.alt = `Galeri ${i + 1}`;
+        img.loading = 'lazy';
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = customSrc ? `#${i + 1} Diganti` : `#${i + 1} Unggah`;
+        btn.addEventListener('click', () => {
+          activeMediaTarget = `gallery_${i}`;
+          const fi = $('#adminMediaFileInput');
+          fi.accept = 'image/*';
+          fi.value = '';
+          fi.click();
+        });
+
+        slot.append(img, btn);
+        grid.appendChild(slot);
+      }
+    }
+
+    function syncAdminMediaPreviews() {
+      const m = draftMedia || DEFAULT_CONFIG.media;
+      if ($('#thumbBridePhoto')) $('#thumbBridePhoto').src = m.bridePhoto || FIXED_ASSETS.bridePhoto;
+      if ($('#statusBridePhoto')) $('#statusBridePhoto').textContent = m.bridePhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.bridePhoto;
+
+      if ($('#thumbGroomPhoto')) $('#thumbGroomPhoto').src = m.groomPhoto || FIXED_ASSETS.groomPhoto;
+      if ($('#statusGroomPhoto')) $('#statusGroomPhoto').textContent = m.groomPhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.groomPhoto;
+
+      for (let i = 0; i < 3; i++) {
+        const th = $(`#thumbStory${i}`);
+        const st = $(`#statusStory${i}`);
+        if (th) th.src = (m.storyPhotos && m.storyPhotos[i]) || FIXED_ASSETS.storyPhotos[i];
+        if (st) st.textContent = (m.storyPhotos && m.storyPhotos[i]) ? 'Foto HD terunggah ✓' : FIXED_ASSETS.storyPhotos[i];
+      }
+
+      if ($('#thumbBarcodePhoto')) $('#thumbBarcodePhoto').src = m.barcodePhoto || FIXED_ASSETS.barcodePhoto;
+      if ($('#statusBarcodePhoto')) $('#statusBarcodePhoto').textContent = m.barcodePhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.barcodePhoto;
+
+      if ($('#thumbClosingPhoto')) $('#thumbClosingPhoto').src = m.closingPhoto || FIXED_ASSETS.closingPhoto;
+      if ($('#statusClosingPhoto')) $('#statusClosingPhoto').textContent = m.closingPhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.closingPhoto;
+
+      if ($('#thumbClosingBg')) $('#thumbClosingBg').src = m.closingBackground || FIXED_ASSETS.closingBackground;
+      if ($('#statusClosingBg')) $('#statusClosingBg').textContent = m.closingBackground ? 'Foto HD terunggah ✓' : FIXED_ASSETS.closingBackground;
+
+      if ($('#thumbCoverPhoto')) $('#thumbCoverPhoto').src = m.coverPhoto || FIXED_ASSETS.cover;
+      if ($('#statusCoverPhoto')) $('#statusCoverPhoto').textContent = m.coverPhoto ? 'Foto HD terunggah ✓' : FIXED_ASSETS.cover;
+      if ($('#statusOpeningVideo')) $('#statusOpeningVideo').textContent = m.openingVideo ? 'Video terunggah ✓' : FIXED_ASSETS.opening;
+      if ($('#statusBgVideo')) $('#statusBgVideo').textContent = m.bgVideo ? 'Video terunggah ✓' : FIXED_ASSETS.sectionBackground;
+      if ($('#statusMusicAudio')) $('#statusMusicAudio').textContent = m.musicAudio ? 'Audio terunggah ✓' : FIXED_ASSETS.music;
+
+      renderAdminGalleryUploadSlots();
+    }
+
+    document.querySelectorAll('.media-upload-btn[data-media-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeMediaTarget = btn.dataset.mediaTarget;
+        const fi = $('#adminMediaFileInput');
+        fi.accept = btn.dataset.accept || 'image/*';
+        fi.value = '';
+        fi.click();
+      });
+    });
+
+    $('#adminMediaFileInput').addEventListener('change', async e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || !activeMediaTarget) return;
+      try {
+        showToast('Mengoptimalkan media HD...');
+        const { dataUrl } = await readFileAsDataUrl(file);
+        if (activeMediaTarget.startsWith('gallery_')) {
+          const idx = Number(activeMediaTarget.replace('gallery_', ''));
+          if (!Array.isArray(draftMedia.galleryPhotos)) draftMedia.galleryPhotos = Array(15).fill('');
+          draftMedia.galleryPhotos[idx] = dataUrl;
+        } else if (activeMediaTarget.startsWith('story')) {
+          const idx = Number(activeMediaTarget.replace('story', ''));
+          if (!Array.isArray(draftMedia.storyPhotos)) draftMedia.storyPhotos = ['', '', ''];
+          draftMedia.storyPhotos[idx] = dataUrl;
+        } else if (activeMediaTarget === 'closingBg') {
+          draftMedia.closingBackground = dataUrl;
+        } else {
+          draftMedia[activeMediaTarget] = dataUrl;
+        }
+        syncAdminMediaPreviews();
+        showToast('Media siap disimpan. Klik "Simpan & Auto-Update" ✓');
+      } catch (err) {
+        showToast(err.message || 'Gagal memuat file media.');
+      } finally {
+        activeMediaTarget = null;
+      }
+    });
+
+    function updateAdminUIState() {
+      const openBtn = $('#openAdminLoginBtn');
+      const logoutBtn = $('#logoutAdminBtn');
+      if (isAdminLoggedIn) {
+        openBtn.textContent = 'Founded By A&S · Editor';
+        logoutBtn.hidden = false;
+      } else {
+        openBtn.textContent = 'Founded By A&S';
+        logoutBtn.hidden = true;
+      }
+      renderWishesList();
+    }
+
+    function populateAdminForm() {
+      const t = CONFIG.texts || DEFAULT_CONFIG.texts;
+      draftMedia = JSON.parse(JSON.stringify(CONFIG.media || DEFAULT_CONFIG.media));
+
+      $('#admCoupleGreeting').value = t.coupleGreeting || '';
+      $('#admCoupleIntro').value = t.coupleIntro || '';
+      $('#admBrideFull').value = CONFIG.bride.name || '';
+      $('#admBrideShort').value = CONFIG.bride.shortName || '';
+      $('#admBrideParents').value = CONFIG.bride.parentsText || '';
+      $('#admGroomFull').value = CONFIG.groom.name || '';
+      $('#admGroomShort').value = CONFIG.groom.shortName || '';
+      $('#admGroomParents').value = CONFIG.groom.parentsText || '';
+
+      $('#admQuoteTranslation').value = t.quoteTranslation || '';
+      $('#admQuoteSource').value = t.quoteSource || '';
+      $('#admStoryLongText').value = t.storyLongText || '';
+      $('#admClosingMessage1').value = t.closingMessage1 || '';
+      $('#admClosingMessage2').value = t.closingMessage2 || '';
+      $('#admFooterCredit').value = t.footerCredit || '';
+
+      $('#admAkadDate').value = (CONFIG.akad.date || '').slice(0, 16);
+      $('#admAkadTime').value = CONFIG.akad.timeText || '';
+      $('#admAkadVenue').value = CONFIG.akad.venue || '';
+      $('#admAkadAddress').value = CONFIG.akad.address || '';
+      $('#admAkadMap').value = CONFIG.akad.mapUrl || '';
+
+      $('#admResepsiDate').value = (CONFIG.resepsi.date || '').slice(0, 16);
+      $('#admResepsiTime').value = CONFIG.resepsi.timeText || '';
+      $('#admResepsiVenue').value = CONFIG.resepsi.venue || '';
+      $('#admResepsiAddress').value = CONFIG.resepsi.address || '';
+      $('#admResepsiMap').value = CONFIG.resepsi.mapUrl || '';
+
+      const nm = CONFIG.ngunduh || DEFAULT_CONFIG.ngunduh;
+      if ($('#admNgunduhEnabled')) $('#admNgunduhEnabled').checked = nm.enabled !== false;
+      $('#admNgunduhDate').value = (nm.date || '').slice(0, 16);
+      $('#admNgunduhTime').value = nm.timeText || '';
+      $('#admNgunduhVenue').value = nm.venue || '';
+      $('#admNgunduhAddress').value = nm.address || '';
+      $('#admNgunduhMap').value = nm.mapUrl || '';
+
+      const b1 = CONFIG.banks[0] || { bank: '', account: '', owner: '' };
+      const b2 = CONFIG.banks[1] || { bank: '', account: '', owner: '' };
+      const b3 = CONFIG.banks[2] || { bank: 'BCA', account: '0132510031', owner: 'Setianang' };
+      $('#admBank1Name').value = b1.bank;
+      $('#admBank1Acc').value = b1.account;
+      $('#admBank1Owner').value = b1.owner;
+      $('#admBank2Name').value = b2.bank;
+      $('#admBank2Acc').value = b2.account;
+      $('#admBank2Owner').value = b2.owner;
+      $('#admBank3Name').value = b3.bank;
+      $('#admBank3Acc').value = b3.account;
+      $('#admBank3Owner').value = b3.owner;
+
+      const bc = CONFIG.barcode || DEFAULT_CONFIG.barcode;
+      $('#admBarcodeLinkUrl').value = bc.linkUrl || '';
+      $('#admBarcodeLinkLabel').value = bc.linkLabel || '';
+
+      $('#admGiftRecipient').value = CONFIG.gift.recipient || '';
+      $('#admGiftAddress').value = CONFIG.gift.address || '';
+      $('#admWaNumber').value = CONFIG.waNumber || '';
+
+      syncAdminMediaPreviews();
+    }
+
+    $('#openAdminLoginBtn').addEventListener('click', () => {
+      if (isAdminLoggedIn) {
+        populateAdminForm();
+        $('#adminPanelModal').classList.add('active');
+      } else {
+        $('#adminPasswordInput').value = '';
+        $('#adminLoginModal').classList.add('active');
+        setTimeout(() => $('#adminPasswordInput').focus(), 100);
+      }
+    });
+
+    $('#closeLoginModal').addEventListener('click', () => $('#adminLoginModal').classList.remove('active'));
+    $('#closeAdminPanel').addEventListener('click', () => $('#adminPanelModal').classList.remove('active'));
+
+    $('#adminLoginForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const inputPass = $('#adminPasswordInput').value.trim();
+      if (inputPass === ADMIN_PASSWORD) {
+        isAdminLoggedIn = true;
+        sessionStorage.setItem('sa_wedding_admin', 'true');
+        $('#adminLoginModal').classList.remove('active');
+        updateAdminUIState();
+        populateAdminForm();
+        $('#adminPanelModal').classList.add('active');
+        showToast('Akses dibuka ✓');
+      } else {
+        showToast('Kata sandi salah.');
+        $('#adminPasswordInput').value = '';
+        $('#adminPasswordInput').focus();
+      }
+    });
+
+    $('#logoutAdminBtn').addEventListener('click', () => {
+      isAdminLoggedIn = false;
+      sessionStorage.removeItem('sa_wedding_admin');
+      updateAdminUIState();
+      showToast('Sesi ditutup.');
+    });
+
+    $('#adminEditorForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      const saveBtn = $('#admSaveAllBtn');
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'Menyimpan...';
+
+      const updatedConfig = {
+        ...CONFIG,
+        bride: {
+          name: $('#admBrideFull').value.trim() || DEFAULT_CONFIG.bride.name,
+          shortName: $('#admBrideShort').value.trim() || DEFAULT_CONFIG.bride.shortName,
+          parentsText: $('#admBrideParents').value.trim()
+        },
+        groom: {
+          name: $('#admGroomFull').value.trim() || DEFAULT_CONFIG.groom.name,
+          shortName: $('#admGroomShort').value.trim() || DEFAULT_CONFIG.groom.shortName,
+          parentsText: $('#admGroomParents').value.trim()
+        },
+        texts: {
+          coupleGreeting: $('#admCoupleGreeting').value,
+          coupleIntro: $('#admCoupleIntro').value.trim(),
+          quoteTranslation: $('#admQuoteTranslation').value.trim(),
+          quoteSource: $('#admQuoteSource').value.trim(),
+          storyLongText: $('#admStoryLongText').value.trim(),
+          closingMessage1: $('#admClosingMessage1').value.trim(),
+          closingMessage2: $('#admClosingMessage2').value.trim(),
+          footerCredit: $('#admFooterCredit').value.trim() || DEFAULT_CONFIG.texts.footerCredit
+        },
+        media: JSON.parse(JSON.stringify(draftMedia)),
+        akad: {
+          date: $('#admAkadDate').value || DEFAULT_CONFIG.akad.date,
+          timeText: $('#admAkadTime').value.trim(),
+          venue: $('#admAkadVenue').value.trim(),
+          address: $('#admAkadAddress').value.trim(),
+          mapUrl: $('#admAkadMap').value.trim()
+        },
+        resepsi: {
+          date: $('#admResepsiDate').value || DEFAULT_CONFIG.resepsi.date,
+          timeText: $('#admResepsiTime').value.trim(),
+          venue: $('#admResepsiVenue').value.trim(),
+          address: $('#admResepsiAddress').value.trim(),
+          mapUrl: $('#admResepsiMap').value.trim()
+        },
+        ngunduh: {
+          enabled: $('#admNgunduhEnabled') ? $('#admNgunduhEnabled').checked : true,
+          date: $('#admNgunduhDate').value || DEFAULT_CONFIG.ngunduh.date,
+          timeText: $('#admNgunduhTime').value.trim(),
+          venue: $('#admNgunduhVenue').value.trim(),
+          address: $('#admNgunduhAddress').value.trim(),
+          mapUrl: $('#admNgunduhMap').value.trim()
+        },
+        banks: [
+          {
+            bank: $('#admBank1Name').value.trim(),
+            account: $('#admBank1Acc').value.trim(),
+            owner: $('#admBank1Owner').value.trim()
+          },
+          {
+            bank: $('#admBank2Name').value.trim(),
+            account: $('#admBank2Acc').value.trim(),
+            owner: $('#admBank2Owner').value.trim()
+          },
+          {
+            bank: $('#admBank3Name').value.trim(),
+            account: $('#admBank3Acc').value.trim(),
+            owner: $('#admBank3Owner').value.trim()
+          }
+        ].filter(b => b.bank || b.account || b.owner),
+        barcode: {
+          linkUrl: $('#admBarcodeLinkUrl').value.trim(),
+          linkLabel: $('#admBarcodeLinkLabel').value.trim() || 'Buka Link Photo Booth ↗'
+        },
+        gift: {
+          recipient: $('#admGiftRecipient').value.trim(),
+          address: $('#admGiftAddress').value.trim()
+        },
+        waNumber: $('#admWaNumber').value.trim()
+      };
+
+      try {
+        await saveConfigToFirebase(updatedConfig);
+        $('#adminPanelModal').classList.remove('active');
+        showToast('Tersimpan! Semua tamu otomatis melihat versi terbaru ✓');
+      } catch (err) {
+        showToast('Gagal menyimpan ke Firebase. Periksa ukuran media/koneksi internet.');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'Simpan & Auto-Update';
+      }
+    });
+
+    $('#admResetDefaultBtn').addEventListener('click', async () => {
+      if (!confirm('Kembalikan semua teks, media & data undangan ke pengaturan awal?')) return;
+      try {
+        await saveConfigToFirebase(JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
+        populateAdminForm();
+        showToast('Data dikembalikan ke pengaturan awal ✓');
+      } catch (err) {
+        showToast('Gagal mereset data.');
+      }
+    });
+
+    function updateGeneratedGuestLink() {
+      const rawName = $('#admCustomGuestInput').value.trim();
+      const box = $('#admGeneratedLinkBox');
+      const baseBox = $('#admBasePublishLinkBox');
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const baseTemplate = `${baseUrl}?to=`;
+      if (baseBox) baseBox.textContent = baseTemplate;
+      if (!rawName) {
+        box.textContent = `${baseTemplate}Nama-Tamu`;
+        return baseTemplate;
+      }
+      const formattedSlug = rawName.replace(/\s+/g, '+');
+      const fullUrl = `${baseTemplate}${encodeURIComponent(rawName).replace(/%20/g, '+')}`;
+      box.textContent = fullUrl;
+      return fullUrl;
+    }
+
+    $('#admCustomGuestInput').addEventListener('input', updateGeneratedGuestLink);
+    $('#admCopyBasePublishBtn').addEventListener('click', async () => {
+      const baseUrl = window.location.href.split('?')[0].split('#')[0];
+      const ok = await copyText(`${baseUrl}?to=`);
+      if (ok) showToast('Link dasar (?to=) disalin! Tinggal tambah nama tamu ✓');
+    });
+    $('#admCopyGuestLinkBtn').addEventListener('click', async () => {
+      const link = updateGeneratedGuestLink();
+      const ok = await copyText(link);
+      if (ok) showToast('Link undangan tamu berhasil disalin ✓');
+    });
+
+    /* ============================================================
+       INISIALISASI SAAT HALAMAN DIMUAT
+       ============================================================ */
+    document.addEventListener('DOMContentLoaded', async () => {
+      const bg = document.createElement('video');
+      bg.id = 'sharedSectionBackground';
+      bg.className = 'shared-section-video-bg';
+      bg.autoplay = true; bg.muted = true; bg.loop = true; bg.playsInline = true;
+      bg.preload = 'metadata';
+      bg.style.willChange = 'transform';
+      bg.setAttribute('aria-hidden', 'true');
+      const source = document.createElement('source');
+      source.src = FIXED_ASSETS.sectionBackground;
+      source.dataset.fallbackSrc = FIXED_ASSETS.sectionBackground;
+      source.type = 'video/mp4';
+      bg.appendChild(source);
+      
+      const opSrc = $('#openingVideoSource');
+      if (opSrc) opSrc.dataset.fallbackSrc = FIXED_ASSETS.opening;
+      $('#mainContent').prepend(bg);
+      
+      ensureLoopingVideo($('#heroVideo'));
+      ensureLoopingVideo(bg);
+      syncAllVideoPlayback();
+      window.addEventListener('scroll', syncAllVideoPlayback, { passive: true });
+      document.addEventListener('visibilitychange', syncAllVideoPlayback);
+      document.addEventListener('touchstart', syncAllVideoPlayback, { passive: true });
+
+      const params = new URLSearchParams(location.search);
+      let guest = params.get('to') || params.get('nama') || params.get('guest');
+      if (!guest && location.search.length > 1) {
+        const rawQuery = location.search.slice(1).split('&')[0];
+        if (rawQuery && !rawQuery.includes('=')) {
+          try {
+            guest = decodeURIComponent(rawQuery.replace(/\+/g, ' '));
+          } catch (e) {
+            guest = rawQuery.replace(/\+/g, ' ');
+          }
+        }
+      }
+      if (guest) {
+        const cleanGuest = guest.replace(/[-_]+/g, ' ').trim().slice(0, 100);
+        setText('guestName', cleanGuest);
+        $('#rsvpName').value = cleanGuest;
+        $('#wishName').value = cleanGuest;
+      }
+
+      initCoverHearts();
+      renderAllDynamicContent();
+      initGallery();
+      initStoryLightbox();
+      setInterval(updateCountdown, 1000);
+
+      await loadInitialFirebaseData();
+      startFirebaseRealtimeStream();
+      updateAdminUIState();
+      updateGeneratedGuestLink();
+    });
+
+    $('#musicToggle').addEventListener('click', async () => {
+      const music = $('#weddingMusic'), button = $('#musicToggle');
+      if (music.paused) {
+        try {
+          await music.play();
+          button.classList.add('playing');
+          button.textContent = '♫';
+        } catch (e) {}
+      } else {
+        music.pause();
+        button.classList.remove('playing');
+        button.textContent = '♪';
+      }
+    });
+
+    $('#backTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    window.addEventListener('scroll', () => $('#backTop').classList.toggle('show', window.scrollY > 450), { passive: true });
+  </script>
+</body>
+</html>
